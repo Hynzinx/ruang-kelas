@@ -92,6 +92,7 @@ a.tb{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto
 .use{font-size:14px;line-height:1.4;margin-top:4px}.use strong{white-space:nowrap}.scale{display:none}
 .now{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--ink);pointer-events:none;border-radius:2px}
 .list{display:none}
+.cr{font-size:13px;line-height:1.35;color:var(--link);font-weight:600}.pcr{margin:0;padding:10px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15px}
 .key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--dim);padding-block:14px 28px;border-top:1px solid var(--line)}
 .key i{display:inline-block;width:18px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid var(--line)}
 .mine{background:var(--soft);padding-block:20px;border-block:1px solid var(--line);margin-bottom:18px}
@@ -178,6 +179,8 @@ try{aku=JSON.parse(localStorage.getItem('ruang-aku'))}catch(e){}
 
 /* Alamat Apps Script (.../exec). Dipakai bila halaman ini disimpan di luar Google. */
 const API='https://script.google.com/macros/s/AKfycbyjwQVoNbH0-6JU1Z6iM7DvMO5AM_PLPAcFTnn1hakCkHvgsp4cWaAwXszaZsh-e6W8Ew/exec';
+/* keterangan khusus per ruang */
+const CATATAN={'F1.1':'Khusus dosen pengampu tertentu','F1.2':'Khusus dosen pengampu tertentu'};
 const PUTUS='Tidak tersambung. Periksa internet lalu coba lagi.';
 const panggil=async(fn,...a)=>{
   let r;
@@ -344,7 +347,7 @@ const gambar=()=>{
     const N=Math.max(1,lajur.length),letak=i=>{if(!isi.some(o=>tumpuk(o,i)))return'top:0;height:100%';const l=lajur.findIndex(x=>x.includes(i));return`top:${l*100/N}%;height:${100/N}%`};
     const lewat=i=>tgl<iso(now)||hariIni&&min(i.selesai)<=m;
     const warna=i=>i.jenis==='tutup'?' t':(i.mandiri?' m'+(tt||lewat(i)||peminjam(i).length?'':' jalan'):dari(i)?' p':'')+(tt?' r':''),ketPinjam=i=>dari(i)?' (pinjam dari '+esc(dari(i))+')':'';
-    return `<section class="room"><div><b>${esc(r)}</b><div class="st${s.on?' on':''}">${s.t}<small>${esc(s.s)}</small></div>${isi.length?'<div class="use">'+isi.map(i=>`<div><i class="dot${warna(i).replace(' jalan','')}"></i><strong>${i.mulai}–${i.selesai}</strong> ${esc(i.kelas)}${i.mandiri?' ('+tanda(i)+')':ketPinjam(i)}</div>`).join('')+'</div>':''}${saring&&lega?`<button class="pk" data-p="${esc(r)}">Pakai ruang ini</button>`:''}</div><div class="track" data-r="${esc(r)}" style="--n:${N}">`+
+    return `<section class="room"><div><b>${esc(r)}${CATATAN[r]?`<span class="cr" style="display:block;font-family:'Nunito Sans',sans-serif">${esc(CATATAN[r])}</span>`:''}</b><div class="st${s.on?' on':''}">${s.t}<small>${esc(s.s)}</small></div>${isi.length?'<div class="use">'+isi.map(i=>`<div><i class="dot${warna(i).replace(' jalan','')}"></i><strong>${i.mulai}–${i.selesai}</strong> ${esc(i.kelas)}${i.mandiri?' ('+tanda(i)+')':ketPinjam(i)}</div>`).join('')+'</div>':''}${saring&&lega?`<button class="pk" data-p="${esc(r)}">Pakai ruang ini</button>`:''}</div><div class="track" data-r="${esc(r)}" style="--n:${N}">`+
     urut.map(i=>`<button class="it${warna(i)}" data-i="${D.isi.indexOf(i)}" style="${letak(i)};left:${pct(min(i.mulai))}%;width:${pct(min(i.selesai))-pct(min(i.mulai))}%" title="${esc(i.kelas+', '+i.mulai+'–'+i.selesai+', '+i.ket)}"><b>${i.mulai}–${i.selesai}</b><b>${esc(i.kelas)}${i.mandiri?' '+tanda(i):dari(i)?' pinjam':''}</b><span>${esc(i.ket)}</span></button>`).join('')+
     (buka&&m>=va&&m<vz?`<div class="now" style="left:${pct(m)}%"></div>`:'')+'</div><div class="scale" aria-hidden="true"><span>'+jam(va)+'</span><span>'+jam(Math.round((va+vz)/2))+'</span><span>'+jam(vz)+'</span></div><div class="list">'+
     isi.map(i=>`<button class="${i.mandiri?warna(i).trim():''}" data-i="${D.isi.indexOf(i)}"><i class="dot${warna(i).replace(' jalan','')}"></i><b>${i.mulai}–${i.selesai}</b><span>${esc(i.kelas)}${ketPinjam(i)}, ${i.mandiri?ketKosong(i):esc(i.ket)}</span></button>`).join('')+'</div></section>'};
@@ -400,7 +403,7 @@ const gambarMinggu=()=>{
   const d=tglObj(tgl);d.setDate(d.getDate()-(d.getDay()+6)%7);const a=iso(d);d.setDate(d.getDate()+5);const b=iso(d);$('dayT').textContent=a.slice(0,7)===b.slice(0,7)?+a.slice(8)+'–'+pendek(b):pendek(a)+' – '+pendek(b);
   if(D&&!$('ps').options.length){const o=l=>l.map(k=>`<option>${esc(k)}</option>`).join('');$('ps').innerHTML=`<optgroup label="Ruang">${o(D.ruang)}</optgroup><optgroup label="Kelas, UKM, PPG">${o(D.kelas.filter(k=>k!==PENGELOLA))}</optgroup>`;if(aku&&D.kelas.includes(aku.kelas)&&aku.kelas!==PENGELOLA)$('ps').value=aku.kelas}
   let h='<p class="msg">Memuat jadwal…</p>';
-  if(W){const ruang=W[0].ruang.includes($('ps').value);h='<div class="wk">'+W.map(x=>{const k=kartuMinggu(x),lib=x.ditutup.find(t=>t.ruang==='Semua');
+  if(W){const ruang=W[0].ruang.includes($('ps').value);h=(CATATAN[$('ps').value]?`<p class="cr" style="margin:0 0 12px;font-size:15px">${esc($('ps').value+': '+CATATAN[$('ps').value])}</p>`:'')+'<div class="wk">'+W.map(x=>{const k=kartuMinggu(x),lib=x.ditutup.find(t=>t.ruang==='Semua');
     return `<section class="${x.tanggal===iso(new Date())?'kini':''}"><h3>${esc(namaHari(x.tanggal))}<small>${pendek(x.tanggal)}</small></h3>${lib&&!ruang?`<p><b>Ditutup: ${esc(lib.ket)}</b></p>`:''}${k.map(i=>`<button class="kt2${i.jenis==='tutup'?' t':i.mandiri?' m'+(bisaMinggu(x,i)?' jalan':''):pinjamDi(x,i)?' p':''}${i.jenis!=='tutup'&&x.isi.some(o=>o.jenis==='tutup'&&o.ruang===i.ruang)?' r':''}" data-w="${x.tanggal}|${esc(i.ruang)}|${i.mulai}|${esc(i.kelas)}|${i.jenis}"><b>${i.jenis==='tutup'?'Ditutup':i.mulai+'–'+i.selesai}</b>${i.jenis==='tutup'?'':esc(ruang?i.kelas:i.ruang)+(i.mandiri?' ('+tanda(i)+')':pinjamDi(x,i)?' (pinjam)':'')+'<br>'}${esc(i.ket)}</button>`).join('')||'<p>Tidak ada jadwal</p>'}</section>`}).join('')+'</div>'}
   if(h!==lastHtml){$('board').innerHTML=h;lastHtml=h}};
 const tampil=m=>{minggu=m;$('vh').setAttribute('aria-pressed',!m);$('vm').setAttribute('aria-pressed',m);if(m){JAM.fa.atur(0,0);W=null}gambar();if(m)return muatMinggu()};
@@ -411,9 +414,10 @@ const bintang=t=>'*'+String(t).replace(/\*/g,'')+'*';
 const barisWA=i=>`• ${i.mulai}–${i.selesai} ${i.kelas} (${i.mandiri?ketTeks(i):i.ket}${!i.mandiri&&dari(i)?', pinjam dari '+dari(i):''})`;
 const ketTeks=i=>{const p=[...new Set(peminjam(i).map(o=>o.kelas))];return tanda(i)+(p.length?', dipinjam '+p.join(', '):', ruang kosong')};
 const teksWA=()=>{
+  const cat=l=>l.filter(r=>CATATAN[r]).map(r=>'Catatan '+r+': '+CATATAN[r].toLowerCase());
   const n=new Date(),cap=`_Diperbarui ${pendek(iso(n))}, ${jam(n.getHours()*60+n.getMinutes())}_`;
   if(minggu){if(!W)return'';const v=$('ps').value,ruang=W[0].ruang.includes(v);
-    return[bintang('Jadwal '+(ruang?'ruang ':'')+v),$('dayT').textContent,...W.map(x=>{const l=x.ditutup.find(t=>t.ruang==='Semua'),k=kartuMinggu(x).filter(i=>!(l&&i.jenis==='tutup'));return'\n'+bintang(namaHari(x.tanggal)+', '+pendek(x.tanggal))+(l?'\n'+'Ditutup: '+l.ket:'')+(k.length?'\n'+k.map(i=>i.jenis==='tutup'?'• Ditutup: '+i.ket:`• ${i.mulai}–${i.selesai} ${ruang?i.kelas:i.ruang} (${i.mandiri?tanda(i)+', ':''}${i.ket})`).join('\n'):l?'':'\nTidak ada jadwal')}),'',cap].join('\n')}
+    return[bintang('Jadwal '+(ruang?'ruang ':'')+v),$('dayT').textContent,...W.map(x=>{const l=x.ditutup.find(t=>t.ruang==='Semua'),k=kartuMinggu(x).filter(i=>!(l&&i.jenis==='tutup'));return'\n'+bintang(namaHari(x.tanggal)+', '+pendek(x.tanggal))+(l?'\n'+'Ditutup: '+l.ket:'')+(k.length?'\n'+k.map(i=>i.jenis==='tutup'?'• Ditutup: '+i.ket:`• ${i.mulai}–${i.selesai} ${ruang?i.kelas:i.ruang} (${i.mandiri?tanda(i)+', ':''}${i.ket})`).join('\n'):l?'':'\nTidak ada jadwal')}),'',...cat([v]),cap].join('\n')}
   if(!D)return'';
   const saring=vz-va<Z-A,o=[bintang('Jadwal Ruang PGSD'),panjang(tgl)+(saring?', jam '+jam(va)+'–'+jam(vz):'')],libur=D.ditutup.find(t=>t.ruang==='Semua');
   if(libur)return[...o,'','Semua ruang ditutup: '+libur.ket,'',cap].join('\n');
@@ -421,7 +425,7 @@ const teksWA=()=>{
   const sepi=R.filter(x=>bebas(x.isi,va,vz)).map(x=>x.r);
   o.push('',bintang(saring?'Kosong':'Kosong seharian')+': '+(sepi.join(', ')||'tidak ada'));
   for(const x of R.filter(x=>x.isi.length)){const t=x.isi.find(i=>i.jenis==='tutup');o.push('',bintang(x.r),...(t?['• Ditutup: '+t.ket]:x.isi.map(barisWA)))}
-  return[...o,'',cap].join('\n')};
+  return[...o,'',...cat(D.ruang),cap].join('\n')};
 const salin=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=$('sx');if(!a)return false;a.focus();a.select();try{return document.execCommand('copy')}catch(e){return false}}};
 const dSalin=async()=>{
   const t=teksWA();if(!t)return toast('Tunggu, jadwal masih dimuat.');
@@ -527,11 +531,12 @@ const dPakai=(r,m,akhir)=>{
   const hr=namaHari(tgl),kelola=aku.kelas===PENGELOLA;let ada=[];
   buka(`<h2>Pakai ruang</h2>${kelola?`<label>Untuk<select id="pu">${D.kelas.map(k=>`<option${k===PENGELOLA?' selected':''}>${esc(k)}</option>`).join('')}</select></label>`:`<p>Untuk ${esc(aku.kelas)}</p>`}<label>Berlaku<select id="pj"><option value="pinjam">Satu tanggal saja</option><option value="rentang">Tiap minggu, dari tanggal … sampai …</option><option value="tambahJadwal">Tiap minggu, seterusnya</option></select></label>
   <div class="two"><label>Ruang<select id="pr">${D.ruang.map(x=>`<option${x===r?' selected':''}>${esc(x)}</option>`).join('')}</select></label><label id="ptl">Tanggal<input type="date" id="pt" value="${tgl}"></label><label id="phl" hidden>Hari<select id="ph">${HARI6.map(x=>`<option${x===hr?' selected':''}>${x}</option>`).join('')}</select></label></div>
-  <div class="jp" id="jj"></div><label>Mata kuliah atau keperluan<input id="pk" maxlength="80" autocomplete="off"></label>
+  <p class="pcr" id="pcr" hidden></p><div class="jp" id="jj"></div><label>Mata kuliah atau keperluan<input id="pk" maxlength="80" autocomplete="off"></label>
   <div id="rg" hidden><div class="two"><label>Dari tanggal<input type="date" id="ra" value="${rt[0]}"></label><label>Sampai tanggal<input type="date" id="rb" value="${rt[1]}"></label></div><p id="rn" style="margin-top:8px;font-size:14px" aria-live="polite"></p></div>
   <p class="err" id="err" role="alert"></p><div id="pd" aria-live="polite"></div><div class="act">${batalBtn}<button type="button" id="pl2">Simpan dan tambah lagi</button><button class="main">Simpan</button></div>`,
   async()=>{const t=await kirim1();tutup();toast('Tersimpan: '+t)});
   pasangJam($('jj'),{a:'pa',b:'pb',la:'Mulai',lb:'Selesai',s:m,e:akhir||Math.max(m+10,Math.min(m+100,A+Math.floor((next-A)/10)*10,Z))});
+  $('pr').onchange=()=>infoRuang('pr');infoRuang('pr');
   const kirim1=async()=>{
     const v=$('pj').value,p={ruang:$('pr').value,mulai:$('pa').value,selesai:$('pb').value,ket:$('pk').value};
     if(kelola)p.atasNama=$('pu').value;
@@ -559,18 +564,21 @@ const dPin=()=>{const f=(id,l)=>`<label>${l}<input id="${id}" type="password" in
     ingat(k,b);tutup();toast('PIN sudah diganti')})};
 
 const masa=i=>i.jenis==='pinjam'?'Hanya '+panjang(tgl):'Setiap '+namaHari(tgl)+(i.dari||i.sampai?(i.dari?', dari '+pendek(i.dari):'')+(i.sampai?' sampai '+pendek(i.sampai):''):'');
+/* peringatan di formulir bila ruang yang dipilih punya keterangan khusus */
+const infoRuang=id=>{const c=CATATAN[$(id).value];$('pcr').hidden=!c;$('pcr').innerHTML=c?`<b>${esc($(id).value)}: ${esc(c)}.</b> Pastikan dulu ke dosennya sebelum booking.`:''};
 const dUbah=i=>{
   const pj=i.jenis==='pinjam',H=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],kini=namaHari(tgl);
   buka(`<h2>Ubah ${pj?'booking':'jadwal'}</h2><p>${esc(i.kelas)}, ${esc(i.ruang)} jam ${i.mulai}–${i.selesai}</p>`+
   (pj?`<label>Tanggal<input type="date" id="ut" value="${tgl}"></label>`:`<label>Yang diubah<select id="ul"><option value="semua">Semua pertemuan</option><option value="tanggal">Hanya ${panjang(tgl)}</option></select></label>`)+
   `<div class="two"><label>Ruang<select id="ur">${D.ruang.map(x=>`<option${x===i.ruang?' selected':''}>${esc(x)}</option>`).join('')}</select></label>${pj?'':`<label id="uhl">Hari<select id="uh">${H.map(x=>`<option${x===kini?' selected':''}>${x}</option>`).join('')}</select></label>`}</div>
-  <div class="jp" id="jj"></div>
+  <p class="pcr" id="pcr" hidden></p><div class="jp" id="jj"></div>
   <label>Mata kuliah atau keperluan<input id="uk" maxlength="80" autocomplete="off" value="${esc(i.ket)}"></label>`+
   (pj?'':`<div id="um"><div class="two"><label>Dari tanggal<input type="date" id="u1" value="${i.dari}"></label><label>Sampai tanggal<input type="date" id="u2" value="${i.sampai}"></label></div><p style="margin-top:6px;font-size:14px">Kosongkan keduanya kalau berlaku seterusnya.</p></div>`)+
   `<p class="err" id="err" role="alert"></p><div class="act">${batalBtn}<button class="main">Simpan perubahan</button></div>`,
   ()=>{const satu=!pj&&$('ul').value==='tanggal',b={ruang:$('ur').value,mulai:$('ua').value,selesai:$('ub').value,ket:$('uk').value};
     if(pj)b.tanggal=$('ut').value;else if(!satu)Object.assign(b,{hari:$('uh').value,dari:$('u1').value,sampai:$('u2').value});
     return simpan('ubahJadwal',{...(aku.kelas!==i.kelas?{atasNama:i.kelas}:{}),sumber:i.jenis,ruang:i.ruang,mulai:i.mulai,lingkup:satu?'tanggal':'semua',baru:b},'Perubahan disimpan')});
+  $('ur').onchange=()=>infoRuang('ur');infoRuang('ur');
   pasangJam($('jj'),{a:'ua',b:'ub',la:'Mulai',lb:'Selesai',s:min(i.mulai),e:min(i.selesai)});
   if(!pj)$('ul').onchange=()=>{$('uhl').hidden=$('um').hidden=$('ul').value==='tanggal'}};
 
@@ -604,7 +612,7 @@ const dTutup=async()=>{
 const dDetail=i=>{
   if(i.jenis==='tutup')return buka(`<h2>Ruang ${esc(i.ruang)} ditutup</h2><p><b>${esc(i.ket)}</b><br>${pendek(i.dari)}${i.sampai>i.dari?' sampai '+pendek(i.sampai):''}</p><div class="act">${batalBtn}</div>`,async()=>tutup());
   const kelola=aku&&aku.kelas===PENGELOLA&&i.kelas!==PENGELOLA,punya=aku&&(aku.kelas===i.kelas||kelola),pj=i.jenis==='pinjam',k={sumber:i.jenis,ruang:i.ruang,mulai:i.mulai,...(kelola?{atasNama:i.kelas}:{})};
-  const kepala=`<h2>Ruang ${esc(i.ruang)}</h2><p><b style="font-size:22px">Jam ${i.mulai} sampai ${i.selesai}</b><br><b>${esc(i.kelas)}</b>, ${esc(i.ket)}<br>${masa(i)}${dari(i)?'<br>Meminjam ruang milik '+esc(dari(i)):''}</p>`+(i.mandiri?`<p>${ukm(i.kelas)?'Tidak jadi dipakai':'Kuliah mandiri'}, jadi ruang kosong tetapi tetap milik ${esc(i.kelas)}.${peminjam(i).length?' Sudah dipinjam '+esc(peminjam(i).map(o=>o.kelas+' jam '+o.mulai+'–'+o.selesai).join(', '))+'.':''}${i.mandiriSampai>tgl?' Berlaku tiap '+namaHari(tgl)+' sampai '+pendek(i.mandiriSampai)+'.':''}${i.catatan?' Catatan: '+esc(i.catatan):''}</p>`:'');
+  const kepala=`<h2>Ruang ${esc(i.ruang)}</h2>${CATATAN[i.ruang]?`<p class="cr">${esc(CATATAN[i.ruang])}</p>`:''}<p><b style="font-size:22px">Jam ${i.mulai} sampai ${i.selesai}</b><br><b>${esc(i.kelas)}</b>, ${esc(i.ket)}<br>${masa(i)}${dari(i)?'<br>Meminjam ruang milik '+esc(dari(i)):''}</p>`+(i.mandiri?`<p>${ukm(i.kelas)?'Tidak jadi dipakai':'Kuliah mandiri'}, jadi ruang kosong tetapi tetap milik ${esc(i.kelas)}.${peminjam(i).length?' Sudah dipinjam '+esc(peminjam(i).map(o=>o.kelas+' jam '+o.mulai+'–'+o.selesai).join(', '))+'.':''}${i.mandiriSampai>tgl?' Berlaku tiap '+namaHari(tgl)+' sampai '+pendek(i.mandiriSampai)+'.':''}${i.catatan?' Catatan: '+esc(i.catatan):''}</p>`:'');
   const err='<p class="err" id="err" role="alert"></p>';
   if(!punya){
     const kt='<div class="kt" id="kt"></div>';setTimeout(()=>isiKontak(i));
