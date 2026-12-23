@@ -20,13 +20,16 @@ header{background:var(--head);color:#fff;padding-block:22px}
 header .in{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
 h1{font-size:clamp(32px,5vw,44px)}
 header{position:relative;overflow:hidden}header .in{position:relative}
+/* logo, jam, judul, dan tombol berkumpul di kiri; kanan untuk pemandangan */
+header>.in{display:grid;grid-template:"logo jam ttl" auto "logo jam btn" auto/auto auto minmax(0,1fr);gap:10px 20px;align-items:center}
+#logo{grid-area:logo}#jam{grid-area:jam}.ttl{grid-area:ttl;align-self:end}#login{grid-area:btn;justify-self:start;align-self:start;max-width:min(100%,355px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* pemandangan Siring: --wl garis air, --s skala, --x tepi kanan judul */
 header{--wl:142px;--s:1;min-height:228px;display:flex;align-items:center;background:var(--head)}header>.in{width:100%}
-#siring{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(var(--head) 0,#d63c2e calc(var(--wl)*.24),#f07a3e calc(var(--wl)*.46),#ffb765 calc(var(--wl)*.66),#ffdf9e calc(var(--wl)*.84));mask-image:linear-gradient(90deg,#0002 calc(var(--x,560px) - 10px),#000 calc(var(--x,560px) + 120px))}
-.tepi svg{position:absolute;inset:0;width:100%;height:100%}.tepi{position:absolute;top:calc(var(--wl) - 150px*var(--s));height:calc(150px*var(--s));width:calc(2400px*var(--s));left:calc(min(100%,50% + 620px) - 1700px*var(--s))}
+#siring{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(var(--head) 0,#d63c2e calc(var(--wl)*.24),#f07a3e calc(var(--wl)*.46),#ffb765 calc(var(--wl)*.66),#ffdf9e calc(var(--wl)*.84));mask-image:linear-gradient(90deg,#0000 calc(var(--x,560px) - 1000px),#0002 calc(var(--x,560px) - 600px),#0002 calc(var(--x,560px) - 10px),#000 calc(var(--x,560px) + 120px))}
+.tepi svg{position:absolute;inset:0;width:100%;height:100%}.tepi{position:absolute;top:calc(var(--wl) - 150px*var(--s));height:calc(150px*var(--s));width:calc(2400px*var(--s));left:calc(min(100%,50% + 620px) - 1550px*var(--s))}
 .tepi .air2{inset:auto;left:calc(1085px*var(--s));top:calc(70px*var(--s));width:calc(60px*var(--s));height:calc(80px*var(--s))}
 .tepi .jln{inset:auto;top:calc(108px*var(--s));width:calc(12px*var(--s));height:calc(20px*var(--s));animation:jln 38s linear infinite alternate}
-.pantul{position:absolute;left:calc(min(100%,50% + 620px) - 372px*var(--s));top:0;width:calc(24px*var(--s));height:min(72px,90%);background:repeating-linear-gradient(#ffcf4a 0 4px,#ffcf4a00 4px 7px);opacity:.55;mask-image:linear-gradient(#000,#0000);animation:pantul 2.4s ease-in-out infinite alternate}
+.pantul{position:absolute;left:calc(min(100%,50% + 620px) - 222px*var(--s));top:0;width:calc(24px*var(--s));height:min(72px,90%);background:repeating-linear-gradient(#ffcf4a 0 4px,#ffcf4a00 4px 7px);opacity:.55;mask-image:linear-gradient(#000,#0000);animation:pantul 2.4s ease-in-out infinite alternate}
 .awan{position:absolute;opacity:.8;animation:awan 60s ease-in-out infinite alternate}.awan svg{display:block;width:100%}.w1{width:210px;right:24%;top:8px}.w2{width:130px;right:-10px;top:26px;opacity:.55;animation-duration:85s}
 .air{position:absolute;left:0;right:0;top:var(--wl);bottom:0;background:linear-gradient(#f0914f 0,#c4483f 26%,#8b1f38 62%,#5e1230)}
 .kilau{position:absolute;inset:0 -240px 0 0;animation:geser240 13s linear infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90' stroke='%23ffe2b0' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath opacity='.8' d='M12 8h26M92 5h16M150 11h34M214 7h14'/%3E%3Cpath opacity='.5' d='M40 22h34M120 26h20M190 21h30'/%3E%3Cpath opacity='.3' d='M8 42h40M96 47h52M186 43h26'/%3E%3Cpath opacity='.18' d='M30 68h52M140 73h60'/%3E%3C/svg%3E") repeat-x}
@@ -148,10 +151,12 @@ select,input{width:100%}
 #toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:700}
 #toast button{margin-inline-start:14px;min-height:36px;padding:4px 12px;background:var(--yel);border-color:var(--yel);color:#2a1114}
 [hidden]{display:none!important}
+@media(max-width:1180px){header>.in{grid-template:"logo jam ttl btn" auto/auto auto minmax(0,1fr) auto}.ttl{align-self:center}#login{align-self:center}}
 @media(max-width:1180px){header{--wl:112px;--s:.78;min-height:0;display:block}#siring{mask-image:none}#siring::after{content:"";position:absolute;inset:150px 0 0;background:linear-gradient(#5e123000,#5e1230 26px)}.tepi{left:calc(50% - 1240px*var(--s))}.pantul{left:calc(50% + 88px*var(--s));height:40px}.air{background:linear-gradient(#f0914f 0,#c4483f 18px,#8b1f38 38px,#5e1230 60px)}.o1{top:5px}.o2{top:16px}.o3{top:30px}.o4{bottom:auto;top:46px}.k1{top:-18px}.k2{top:0}.k3{top:-9px}.k4{top:-6px}.w1{width:150px;right:8%}.w2{right:62%}}
 @media(max-width:1180px){header{padding-top:166px}#langit{bottom:auto;height:80px;mask-image:none}#tirai{mask-image:linear-gradient(#000 76px,#0003 88px)}#dahan{bottom:auto;height:80px;width:84px}}
 @media(min-width:761px) and (max-width:1000px){.wk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
+header>.in{grid-template:"logo ttl" auto "jam btn" auto/70px minmax(0,1fr);gap:14px 20px}#jam{justify-self:center}#login{justify-self:stretch;max-width:none}
 h1{font-size:27px}#logo{width:70px}header p{font-size:16px}#dig{font-size:13px}#dig b{font-size:18px}#jam{width:64px}header button{flex:1 1 200px}.ttl{flex:1 1 calc(100% - 100px)}
 .wk{grid-template-columns:minmax(0,1fr)}.dh>*{flex:1 1 auto}.seg button{flex:1 1 auto;padding-inline:9px}#sal{padding-inline:10px}
 .hours,.use{display:none}
@@ -230,7 +235,10 @@ const panggil=async(fn,...a)=>{
 const rapi=r=>{const sudah=new Set();for(const t of r.ditutup||[])for(const k of t.ruang==='Semua'?r.ruang:[t.ruang])if(!sudah.has(k)){sudah.add(k);r.isi.push({jenis:'tutup',ruang:k,mulai:r.buka,selesai:r.tutup,kelas:'Ditutup',ket:t.ket,dari:t.dari,sampai:t.sampai,mandiri:false,catatan:''})}return r};
 let minggu=false,W=null;
 const muatMinggu=async()=>{const t=tgl;try{const r=await panggil('mingguan',t);if(t===tgl&&minggu){W=r.hari.map(rapi);gambarMinggu()}}catch(e){if(t===tgl&&minggu){$('warn').textContent=e.message;$('warn').hidden=false}}};
-const muat=async()=>{
+/* memuat: jumlah pengambilan yang sedang berjalan, supaya pengecekan berkala tidak menyelanya */
+let memuat=0;
+const muat=async()=>{memuat++;try{await muatIsi()}finally{memuat--}};
+const muatIsi=async()=>{
   const n=++minta;
   try{const r=await panggil('ambil',tgl);if(n!==minta)return;D=rapi(r);if(aku&&!aku.tunggu&&!r.kelas.includes(aku.kelas))lupa();$('warn').hidden=true}
   catch(e){if(n!==minta)return;$('warn').textContent=e.message+(D?' Data di bawah mungkin belum terbaru.':'');$('warn').hidden=false;if(!D)$('sum').textContent='Jadwal belum bisa dimuat'}
@@ -352,7 +360,7 @@ const muncul=async()=>{
   const el=$('dahan'),H=document.querySelector('header'),W=H.clientWidth;if(document.hidden||el.childElementCount||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const sempit=el.clientHeight<90;
   if(sempit)el.style.left=W/2-42+'px';
-  else{const x=tepiJudul(),y=$('jam').getBoundingClientRect().left-H.getBoundingClientRect().left;if(y-x<232)return;el.style.left=Math.max((x+y)/2-85,Math.min(x+55,y-175))+'px'}
+  else el.style.left=Math.min(W,W/2+620)-182+'px'; /* di kanan menara */
   /* di layar sempit dari sudut kiri/kanan atas saja, supaya tidak melewati judul */
   const jauh=W/2+60,S=sempit?[[-jauh,-30,16],[jauh,-30,-16],[-90,-130,12],[90,-130,-12]]:[[-60,-230,14],[60,230,-10],[60,-230,-14],[-60,230,10]];
   const t=([x,y,r])=>`translate(${x}px,${y}px) rotate(${r}deg)`,diam='translate(0px,0px) rotate(0deg)';
@@ -365,7 +373,7 @@ const muncul=async()=>{
 /* bergantian: enggang, bekantan, enggang, ... */
 const tepiJudul=()=>{const H=document.querySelector('header'),r=document.createRange();let x=0;
   for(const e of H.querySelector('.ttl').children){r.selectNodeContents(e);x=Math.max(x,r.getBoundingClientRect().right)}
-  x-=H.getBoundingClientRect().left;H.style.setProperty('--x',x+'px');return x};
+  x=Math.max(x,$('login').getBoundingClientRect().right)-H.getBoundingClientRect().left;H.style.setProperty('--x',x+'px');return x};
 addEventListener('resize',()=>tepiJudul());
 let giliran=0;
 const hiasan=()=>{tepiJudul();giliran++%2?muncul():terbang();setTimeout(hiasan,giliran===1?15000:18000+Math.random()*12000)};
@@ -739,7 +747,7 @@ $('fx').onclick=()=>{JAM.fa.atur(0,0);gambar()};
    Halaman yang 5 menit tidak disentuh bertanya tiap 30 detik saja. */
 let terakhir=Date.now(),penuh=Date.now(),disentuh=Date.now(),jalanMuat=false,tanpaVersi=false;
 const segarkan=async()=>{
-  if(document.hidden||sibuk||jalanMuat)return;jalanMuat=true;terakhir=Date.now();
+  if(document.hidden||sibuk||jalanMuat||memuat)return;jalanMuat=true;terakhir=Date.now();
   try{
     let perlu=!D||Date.now()-penuh>=(tanpaVersi?15000:60000);
     if(!perlu&&!tanpaVersi)try{perlu=(await panggil('versi')).versi!==D.versi}catch(e){if(/tidak dikenal/.test(e.message))tanpaVersi=true}
