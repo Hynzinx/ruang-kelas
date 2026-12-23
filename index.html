@@ -638,8 +638,14 @@ $('add').onclick=()=>{
 $('prev').onclick=()=>geser(-1);$('next').onclick=()=>geser(1);$('today').onclick=()=>pindah(iso(new Date()));
 $('tgl').onchange=e=>e.target.value&&pindah(e.target.value);
 $('fx').onclick=()=>{JAM.fa.atur(0,0);gambar()};
-setInterval(()=>{if(!document.hidden&&!sibuk){muat();if(aku&&(aku.tunggu||aku.kelas===PENGELOLA))muatKontak()}},45000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!sibuk)muat()});
+/* perbarui sendiri tiap 15 detik, dan langsung saat halaman dibuka lagi */
+let terakhir=Date.now(),jalanMuat=false;
+const segarkan=async()=>{
+  if(document.hidden||sibuk||jalanMuat)return;jalanMuat=true;terakhir=Date.now();
+  try{await muat();if(aku&&(aku.tunggu||aku.kelas===PENGELOLA))await muatKontak()}finally{jalanMuat=false}};
+setInterval(segarkan,15000);
+const kembali=()=>{if(Date.now()-terakhir>3000)segarkan()};
+document.addEventListener('visibilitychange',kembali);addEventListener('focus',kembali);
 pasangJam($('fj'),{a:'fa',b:'fb',la:'Dari jam',lb:'Sampai jam',s:0,e:0,ubah:()=>gambar()});
 gambar();detak();setTimeout(hiasan,1500);muat();muatKontak();
 }
