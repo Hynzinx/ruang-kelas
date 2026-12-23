@@ -638,13 +638,19 @@ $('add').onclick=()=>{
 $('prev').onclick=()=>geser(-1);$('next').onclick=()=>geser(1);$('today').onclick=()=>pindah(iso(new Date()));
 $('tgl').onchange=e=>e.target.value&&pindah(e.target.value);
 $('fx').onclick=()=>{JAM.fa.atur(0,0);gambar()};
-/* perbarui sendiri tiap 15 detik, dan langsung saat halaman dibuka lagi */
-let terakhir=Date.now(),jalanMuat=false;
+/* Tiap 5 detik hanya menanyakan apakah ada perubahan; jadwal diambil bila tandanya beda, atau tiap 60 detik.
+   Halaman yang 5 menit tidak disentuh bertanya tiap 30 detik saja. */
+let terakhir=Date.now(),penuh=Date.now(),disentuh=Date.now(),jalanMuat=false,tanpaVersi=false;
 const segarkan=async()=>{
   if(document.hidden||sibuk||jalanMuat)return;jalanMuat=true;terakhir=Date.now();
-  try{await muat();if(aku&&(aku.tunggu||aku.kelas===PENGELOLA))await muatKontak()}finally{jalanMuat=false}};
-setInterval(segarkan,15000);
-const kembali=()=>{if(Date.now()-terakhir>3000)segarkan()};
+  try{
+    let perlu=!D||Date.now()-penuh>=(tanpaVersi?15000:60000);
+    if(!perlu&&!tanpaVersi)try{perlu=(await panggil('versi')).versi!==D.versi}catch(e){if(/tidak dikenal/.test(e.message))tanpaVersi=true}
+    if(perlu&&!sibuk){penuh=Date.now();await muat();if(aku&&(aku.tunggu||aku.kelas===PENGELOLA))await muatKontak()}
+  }finally{jalanMuat=false}};
+setInterval(()=>{if(Date.now()-terakhir>=(Date.now()-disentuh>300000?30000:4900))segarkan()},1000);
+for(const x of['pointerdown','keydown','scroll'])addEventListener(x,()=>{disentuh=Date.now()},{passive:true});
+const kembali=()=>{disentuh=Date.now();if(Date.now()-terakhir>3000)segarkan()};
 document.addEventListener('visibilitychange',kembali);addEventListener('focus',kembali);
 pasangJam($('fj'),{a:'fa',b:'fb',la:'Dari jam',lb:'Sampai jam',s:0,e:0,ubah:()=>gambar()});
 gambar();detak();setTimeout(hiasan,1500);muat();muatKontak();
