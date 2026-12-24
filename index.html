@@ -96,12 +96,12 @@ h2{font-size:25px;margin-block:4px 10px}
 .jg button{padding:0;font-variant-numeric:tabular-nums;touch-action:manipulation}.jg.s button{line-height:1.2;padding:6px 0;font-size:15px}.jg.s small{display:block;font-weight:400;font-size:13px}
 .jg [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.jg button:disabled{opacity:.28}
 .grp{font:700 19px/1.2 "Baloo 2",sans-serif;margin:18px 0 8px}.room .pk{margin-top:8px}
-.room{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;padding-block:9px;border-top:1px solid var(--line);align-items:center}
+.room{display:grid;grid-template-columns:228px minmax(0,1fr);gap:16px;padding-block:9px;border-top:1px solid var(--line);align-items:center}
 .room b{font:700 24px/1.1 "Baloo 2",sans-serif;display:block}
 .st{font-size:14px;font-weight:700;color:var(--free)}.st.on{color:var(--link)}
 .st small{display:block;font-size:13px;font-weight:400;color:var(--dim)}
 .track,.hours{position:relative}
-.track{height:calc(var(--n,1)*72px + 8px);border-radius:8px;cursor:copy;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--jam)),var(--soft)}
+.track{min-height:calc(var(--n,1)*72px + 8px);align-self:stretch;border-radius:8px;cursor:copy;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px var(--jam)),var(--soft)}
 .hours{height:22px;font-size:13px;color:var(--dim)}.hours span{position:absolute}
 .it{position:absolute;min-height:0;padding:5px 8px;border:0;border-radius:8px;text-align:start;overflow:hidden;background:var(--red);color:#fff;font-size:15px;line-height:1.3;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--bg)}
 .it span{display:block;font-weight:400;font-size:13px;overflow:hidden;text-overflow:ellipsis}
@@ -126,7 +126,7 @@ h2{font-size:25px;margin-block:4px 10px}
 .log{max-height:56vh;overflow-y:auto;border-block:1px solid var(--line)}.log li{padding:9px 2px;font-size:15px}.log li>button{flex:none}.log li+li{border-top:1px solid var(--line)}.log small{color:var(--dim);font-size:13px;display:block}
 textarea{font:15px/1.5 "Nunito Sans",sans-serif;width:100%;height:230px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft);color:inherit;resize:vertical}
 a.tb{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:10px;background:#0b6b3a;color:#fff;font-weight:700;text-decoration:none}.it b{all:unset;display:block;font-weight:700}
-.use{font-size:14px;line-height:1.4;margin-top:4px}.use strong{white-space:nowrap}.scale{display:none}
+.use{font-size:14px;line-height:1.4;margin-top:4px}.use strong{white-space:nowrap}.use .ks{color:var(--free)}.dot.k{background:var(--free)}.scale{display:none}
 .now{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--ink);pointer-events:none;border-radius:2px}
 .list{display:none}
 .cr{font-size:13px;line-height:1.35;color:var(--link);font-weight:600}.pcr{margin:0;padding:10px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:15px}
@@ -180,7 +180,7 @@ h1{font-size:27px}#logo{width:70px}header p{font-size:16px}#dig{font-size:13px}#
 .room{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:14px}
 .room>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:start}
 .st{text-align:end}
-.track{height:calc(var(--n,1)*20px + 2px)}.list .dot{margin:7px 0 0}.track .it{pointer-events:none;padding:0}.track .it *{display:none}
+.track{min-height:0;height:calc(var(--n,1)*20px + 2px)}.list .dot{margin:7px 0 0}.track .it{pointer-events:none;padding:0}.track .it *{display:none}
 .list{display:grid;gap:6px}
 .list .m .dot,.list .a .dot,.list .t .dot{display:none}.list button{display:flex;gap:10px;text-align:start;font-weight:400;font-size:15px;background:var(--soft);width:100%}
 .list button b{font:700 17px/1.4 "Nunito Sans",sans-serif;flex:none}
@@ -211,7 +211,7 @@ h1{font-size:27px}#logo{width:70px}header p{font-size:16px}#dig{font-size:13px}#
 <label class="pilihan" id="pl" hidden>Jadwal<select id="ps"></select></label>
 <div class="msg" id="warn" role="alert" hidden></div>
 <div id="board"></div>
-<div class="key"><span><i style="background:var(--soft)"></i>Kosong</span><span><i style="background:var(--red)"></i>Digunakan pemesannya</span><span><i style="background:var(--blue)"></i>Dipinjam dari kelas lain</span><span><i style="background:var(--yel)"></i>Mandiri atau tidak jadi dipakai: ruang kosong, tetap milik pemesannya</span><span><i style="background:#6d46a8"></i>Dipakai acara jurusan atau HIMA</span><span><i style="background:#6d6165"></i>Ditutup atau libur</span></div>
+<div class="key"><span><i style="background:var(--free)"></i>Kosong, bisa dipakai</span><span><i style="background:var(--red)"></i>Digunakan pemesannya</span><span><i style="background:var(--blue)"></i>Dipinjam dari kelas lain</span><span><i style="background:var(--yel)"></i>Mandiri atau tidak jadi dipakai: ruang kosong, tetap milik pemesannya</span><span><i style="background:#6d46a8"></i>Dipakai acara jurusan atau HIMA</span><span><i style="background:#6d6165"></i>Ditutup atau libur</span></div>
 <p class="kaki">Dibuat oleh mahasiswa PGSD untuk mengatur pemakaian ruang. Bukan situs resmi Universitas Lambung Mangkurat.</p>
 </main>
 <dialog id="dlg"><form id="frm" novalidate></form></dialog>
@@ -413,13 +413,14 @@ const status=(isi,m)=>{
   if(pakai)return{on:1,t:'Sedang digunakan',s:pakai.kelas+' sampai '+pakai.selesai};
   const next=isi.filter(i=>!kosong(i)&&min(i.mulai)>m).map(i=>i.mulai).sort()[0];
   if(kini[0])return{t:'Kosong ('+tanda(kini[0])+')',s:'Milik '+kini[0].kelas+(next&&next<kini[0].selesai?', dipinjam mulai '+next:'')};
-  const a=Math.ceil(m/10)*10,b=next?min(next):Z;return{t:'Kosong',s:'sampai '+(next||'tutup')+(b>a?', '+sks(b-a):'')}};
+  return{t:'Kosong',s:'sampai '+(next||'tutup')}};
 const bebas=(isi,a,b)=>!isi.some(i=>!kosong(i)&&min(i.mulai)<b&&a<min(i.selesai));
 
 /* jam kosong di antara jadwal, dari menit a sampai b. Slot mandiri tidak dihitung di sini karena punya baris sendiri. */
 const celah=(isi,a,b)=>{const o=[];let k=a;for(const i of [...isi].sort((x,y)=>x.mulai<y.mulai?-1:1)){const x=min(i.mulai);if(x>=b)break;if(x>k)o.push([k,x]);k=Math.max(k,min(i.selesai))}if(k<b)o.push([k,b]);return o.filter(([x,y])=>y-x>=10)};
 /* 1 SKS = 50 menit */
 const sks=n=>n>=50?'cukup '+Math.floor(n/50)+' SKS':'hanya '+n+' menit';
+const sksPendek=n=>n>=50?Math.floor(n/50)+' SKS':n+' menit';
 /* menit pertama yang masih bisa dipesan pada tanggal t; Z bila sudah lewat semua */
 const mulaiPesan=t=>{const n=new Date(),h=iso(n);return t<h?Z:t>h?A:Math.min(Z,Math.max(A,Math.ceil((n.getHours()*60+n.getMinutes())/10)*10))};
 
@@ -450,7 +451,7 @@ const gambar=()=>{
   const baris=({r,isi:semua})=>{
     const isi=semua.filter(i=>min(i.mulai)<vz&&va<min(i.selesai)),lega=bebas(isi,va,vz);
     const tt=isi.find(penuh);
-    const s=tt?{on:1,t:labelTutup(tt),s:tt.ket}:saring?(lega?{t:'Kosong',s:isi.length?'ada yang tidak jadi dipakai':''}:{on:1,t:'Terpakai',s:sisa(isi)}):buka?status(isi,m):bebas(isi,A,Z)?{t:'Kosong seharian',s:isi.length?'ada yang tidak jadi dipakai':tgl>=iso(now)?sks(Z-A):''}:{on:1,t:isi.filter(i=>!kosong(i)&&!timpa(i,isi)).length+' pemakaian',s:''};
+    const s=tt?{on:1,t:labelTutup(tt),s:tt.ket}:saring?(lega?{t:'Kosong',s:isi.length?'ada yang tidak jadi dipakai':''}:{on:1,t:'Terpakai',s:sisa(isi)}):buka?status(isi,m):bebas(isi,A,Z)?{t:'Kosong seharian',s:isi.length?'ada yang tidak jadi dipakai':''}:{on:1,t:isi.filter(i=>!kosong(i)&&!timpa(i,isi)).length+' pemakaian',s:''};
     /* jadwal yang jamnya bertumpuk ditaruh di baris terpisah; yang mandiri paling atas */
     const urut=[...isi].sort((a,b)=>(b.jenis==='tutup')-(a.jenis==='tutup')||b.mandiri-a.mandiri),tumpuk=(a,b)=>a!==b&&a.mulai<b.selesai&&b.mulai<a.selesai,lajur=[];
     for(const i of urut){let l=0;while(lajur[l]?.some(o=>tumpuk(o,i)))l++;(lajur[l]??=[]).push(i)}
@@ -458,13 +459,13 @@ const gambar=()=>{
     const lewat=i=>tgl<iso(now)||hariIni&&min(i.selesai)<=m;
     const warna=i=>i.jenis==='tutup'?(i.kelas==='Ditutup'?' t':' a')+(lewat(i)?'':' jalan'):(i.mandiri?' m'+(timpa(i,isi)||lewat(i)||peminjam(i).length?'':' jalan'):dari(i)?' p':'')+(timpa(i,isi)?' r':''),ketPinjam=i=>timpa(i,isi)?' (tertimpa '+(timpa(i,isi).kelas==='Ditutup'?'penutupan':'acara')+')':dari(i)?' (pinjam dari '+esc(dari(i))+')':'';
     /* celah kosong; lebar layar menentukan seberapa banyak tulisan yang muat di garis waktu */
-    const G=penuh(isi[0]||{})||isi.some(penuh)?[]:celah(isi,Math.max(va,mulaiPesan(tgl)),vz),skalaPx=Math.max(200,$('board').clientWidth-226)/(vz-va);
-    const isiCelah=(x,y)=>{const w=(y-x)*skalaPx,n=Math.floor((y-x)/50);return w>=165?`<b>Kosong ${jam(x)}–${jam(y)}</b>${sks(y-x)}`:w>=84?`<b>${jam(x)}–${jam(y)}</b>${n?n+' SKS':'kosong'}`:w>=46&&n?`<b>${n} SKS</b>`:''};
-    const barisList=[...isi.map(i=>[min(i.mulai),i]),...(isi.length?G.map(g=>[g[0],null,g]):[])].sort((a,b)=>a[0]-b[0]);
-    return `<section class="room"><div><b>${esc(r)}${CATATAN[r]?`<span class="cr" style="display:block;font-family:'Nunito Sans',sans-serif">${esc(CATATAN[r])}</span>`:''}</b><div class="st${s.on?' on':''}">${s.t}<small>${esc(s.s)}</small></div>${isi.length?'<div class="use">'+isi.map(i=>`<div><i class="dot${warna(i).replace(' jalan','')}"></i><strong>${i.mulai}–${i.selesai}</strong> ${esc(i.kelas)}${i.mandiri&&!timpa(i,isi)?' ('+tanda(i)+')':ketPinjam(i)}</div>`).join('')+'</div>':''}${saring&&lega?`<button class="pk" data-p="${esc(r)}">Pakai ruang ini</button>`:''}</div><div class="track" data-r="${esc(r)}" style="--n:${N}">`+G.map(([x,y])=>`<span class="cl" style="left:${pct(x)}%;width:${pct(y)-pct(x)}%">${isiCelah(x,y)}</span>`).join('')+
+    const G=penuh(isi[0]||{})||isi.some(penuh)?[]:celah(isi,Math.max(va,mulaiPesan(tgl)),vz),skalaPx=Math.max(200,$('board').clientWidth-244)/(vz-va);
+    const isiCelah=(x,y)=>{const w=(y-x)*skalaPx,n=Math.floor((y-x)/50);return w>=165?`<b>Kosong ${jam(x)}–${jam(y)}</b>${sks(y-x)}`:w>=84?`<b>${jam(x)}–${jam(y)}</b>${n?n+' SKS':'kosong'}`:w>=46&&n?`<b>${n} SKS</b>`:w>=32?`<b>${y-x}m</b>`:''};
+    const barisList=[...isi.map(i=>[min(i.mulai),i]),...G.map(g=>[g[0],null,g])].sort((a,b)=>a[0]-b[0]);
+    return `<section class="room"><div><b>${esc(r)}${CATATAN[r]?`<span class="cr" style="display:block;font-family:'Nunito Sans',sans-serif">${esc(CATATAN[r])}</span>`:''}</b><div class="st${s.on?' on':''}">${s.t}<small>${esc(s.s)}</small></div>${barisList.length?'<div class="use">'+barisList.map(([,i,g])=>g?`<div class="ks"><i class="dot k"></i><strong>${jam(g[0])}–${jam(g[1])}</strong> Kosong, ${sksPendek(g[1]-g[0])}</div>`:`<div><i class="dot${warna(i).replace(' jalan','')}"></i><strong>${i.mulai}–${i.selesai}</strong> ${esc(i.kelas)}${i.mandiri&&!timpa(i,isi)?' ('+tanda(i)+')':ketPinjam(i)}</div>`).join('')+'</div>':''}${saring&&lega?`<button class="pk" data-p="${esc(r)}">Pakai ruang ini</button>`:''}</div><div class="track" data-r="${esc(r)}" style="--n:${N}">`+G.map(([x,y])=>`<span class="cl" style="left:${pct(x)}%;width:${pct(y)-pct(x)}%">${isiCelah(x,y)}</span>`).join('')+
     urut.map(i=>`<button class="it${warna(i)}" data-i="${D.isi.indexOf(i)}" style="${letak(i)};left:${pct(min(i.mulai))}%;width:${pct(min(i.selesai))-pct(min(i.mulai))}%" title="${esc(i.kelas+', '+i.mulai+'–'+i.selesai+', '+i.ket)}"><b>${i.mulai}–${i.selesai}</b><b>${esc(i.kelas)}${i.mandiri?' '+tanda(i):dari(i)?' pinjam':''}</b><span>${esc(i.ket)}</span></button>`).join('')+
     (buka&&m>=va&&m<vz?`<div class="now" style="left:${pct(m)}%"></div>`:'')+'</div><div class="scale" aria-hidden="true"><span>'+jam(va)+'</span><span>'+jam(Math.round((va+vz)/2))+'</span><span>'+jam(vz)+'</span></div><div class="list">'+
-    barisList.map(([,i,g])=>g?`<button class="kcl" data-g="${esc(r)}|${g[0]}"><b>${jam(g[0])}–${jam(g[1])}</b><span>Kosong, ${sks(g[1]-g[0])}</span></button>`:`<button class="${i.mandiri||i.jenis==='tutup'?warna(i).trim():''}" data-i="${D.isi.indexOf(i)}"><i class="dot${warna(i).replace(' jalan','')}"></i><b>${i.mulai}–${i.selesai}</b><span>${esc(i.kelas)}${ketPinjam(i)}, ${i.mandiri&&!timpa(i,isi)?ketKosong(i)+(lewat(i)||peminjam(i).length?'':', '+sks(min(i.selesai)-Math.max(min(i.mulai),mulaiPesan(tgl)))):esc(i.ket)}</span></button>`).join('')+'</div></section>'};
+    (saring&&lega&&!isi.length?[]:barisList).map(([,i,g])=>g?`<button class="kcl" data-g="${esc(r)}|${g[0]}"><b>${jam(g[0])}–${jam(g[1])}</b><span>Kosong, ${sks(g[1]-g[0])}</span></button>`:`<button class="${i.mandiri||i.jenis==='tutup'?warna(i).trim():''}" data-i="${D.isi.indexOf(i)}"><i class="dot${warna(i).replace(' jalan','')}"></i><b>${i.mulai}–${i.selesai}</b><span>${esc(i.kelas)}${ketPinjam(i)}, ${i.mandiri&&!timpa(i,isi)?ketKosong(i)+(lewat(i)||peminjam(i).length?'':', '+sks(min(i.selesai)-Math.max(min(i.mulai),mulaiPesan(tgl)))):esc(i.ket)}</span></button>`).join('')+'</div></section>'};
   let h;
   if(saring){const y=R.filter(x=>bebas(x.isi,va,vz)),t=R.filter(x=>!bebas(x.isi,va,vz)),w=jam(va)+'–'+jam(vz);
     h=`<h3 class="grp">Kosong jam ${w} (${y.length})</h3>`+(y.length?skala+y.map(baris).join(''):'<p class="msg">Tidak ada ruang yang kosong penuh di jam itu. Lihat sisa jam kosong di bawah, atau coba hari lain.</p>')+(t.length?`<h3 class="grp">Terpakai di jam itu (${t.length})</h3>`+skala+t.map(baris).join(''):'')}
