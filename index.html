@@ -113,6 +113,8 @@ h2{font-size:25px;margin-block:4px 10px}
 .jalan::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -25.456px;background:repeating-linear-gradient(135deg,var(--c1) 0 9px,var(--c2) 9px 18px);animation:garis 1.5s linear infinite;will-change:transform}
 @keyframes garis{to{transform:translateX(25.456px)}}
 .it.p{background:var(--blue)}.it.r{opacity:.55}
+.cl{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;white-space:nowrap;pointer-events:none;border:1.5px dashed color-mix(in srgb,var(--free) 38%,#0000);border-radius:8px;color:var(--free);font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}.cl b{font:inherit;font-weight:700}
+.list button.kcl,.wk .kt2.kcl{background:none;border:1.5px dashed color-mix(in srgb,var(--free) 50%,#0000);color:var(--free)}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--red);margin-inline-end:6px;flex:none}.dot.p{background:var(--blue)}.dot.m{background:var(--yel)}.dot.t{background:#6d6165}
 .libur{background:#4a4145;color:#fff;border-radius:12px;padding:14px 18px;margin-block:0 14px;font-weight:700;font-size:18px}
 .dh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}.dh h2{margin:0}
@@ -173,7 +175,7 @@ select,input{width:100%}
 header>.in{grid-template:"logo ttl" auto "btn btn" auto/70px minmax(0,1fr);gap:14px 20px}#login{justify-self:stretch;max-width:none}
 h1{font-size:27px}#logo{width:70px}header p{font-size:16px}#dig{font-size:13px}#dig b{font-size:18px}header button{flex:1 1 200px}.ttl{flex:1 1 calc(100% - 100px)}
 .wk{grid-template-columns:minmax(0,1fr)}.dh>*{flex:1 1 auto}.seg button{flex:1 1 auto;padding-inline:9px}#sal{padding-inline:10px}
-.hours,.use{display:none}
+.hours,.use,.cl{display:none}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:-6px}
 .room{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:14px}
 .room>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:start}
@@ -391,7 +393,7 @@ for(const k of document.querySelectorAll('.k3,.k4')){undi(k);k.addEventListener(
 const tepiJudul=()=>{const H=document.querySelector('header'),r=document.createRange();let x=0;
   for(const e of H.querySelector('.ttl').children){r.selectNodeContents(e);x=Math.max(x,r.getBoundingClientRect().right)}
   x=Math.max(x,$('login').getBoundingClientRect().right)-H.getBoundingClientRect().left;H.style.setProperty('--x',x+'px');return x};
-addEventListener('resize',()=>tepiJudul());
+addEventListener('resize',()=>{tepiJudul();clearTimeout(gambar.t);gambar.t=setTimeout(()=>gambar(),200)});
 const hiasan=()=>{tepiJudul();terbang();setTimeout(hiasan,30000+Math.random()*20000)};
 
 /* jam digital, mengikuti jam perangkat */
@@ -411,8 +413,15 @@ const status=(isi,m)=>{
   if(pakai)return{on:1,t:'Sedang digunakan',s:pakai.kelas+' sampai '+pakai.selesai};
   const next=isi.filter(i=>!kosong(i)&&min(i.mulai)>m).map(i=>i.mulai).sort()[0];
   if(kini[0])return{t:'Kosong ('+tanda(kini[0])+')',s:'Milik '+kini[0].kelas+(next&&next<kini[0].selesai?', dipinjam mulai '+next:'')};
-  return{t:'Kosong',s:next?'sampai '+next:'sampai tutup'}};
+  const a=Math.ceil(m/10)*10,b=next?min(next):Z;return{t:'Kosong',s:'sampai '+(next||'tutup')+(b>a?', '+sks(b-a):'')}};
 const bebas=(isi,a,b)=>!isi.some(i=>!kosong(i)&&min(i.mulai)<b&&a<min(i.selesai));
+
+/* jam kosong di antara jadwal, dari menit a sampai b. Slot mandiri tidak dihitung di sini karena punya baris sendiri. */
+const celah=(isi,a,b)=>{const o=[];let k=a;for(const i of [...isi].sort((x,y)=>x.mulai<y.mulai?-1:1)){const x=min(i.mulai);if(x>=b)break;if(x>k)o.push([k,x]);k=Math.max(k,min(i.selesai))}if(k<b)o.push([k,b]);return o.filter(([x,y])=>y-x>=10)};
+/* 1 SKS = 50 menit */
+const sks=n=>n>=50?'cukup '+Math.floor(n/50)+' SKS':'hanya '+n+' menit';
+/* menit pertama yang masih bisa dipesan pada tanggal t; Z bila sudah lewat semua */
+const mulaiPesan=t=>{const n=new Date(),h=iso(n);return t<h?Z:t>h?A:Math.min(Z,Math.max(A,Math.ceil((n.getHours()*60+n.getMinutes())/10)*10))};
 
 /* sisa jam kosong di rentang yang tampil */
 const sisa=isi=>{const o=[];let k=va;for(const i of isi.filter(i=>!kosong(i))){if(min(i.mulai)>k)o.push(jam(k)+'–'+jam(min(i.mulai)));k=Math.max(k,min(i.selesai))}if(k<vz)o.push(jam(k)+'–'+jam(vz));return o.length?'sisa kosong '+o.join(', '):'penuh'};
@@ -441,17 +450,21 @@ const gambar=()=>{
   const baris=({r,isi:semua})=>{
     const isi=semua.filter(i=>min(i.mulai)<vz&&va<min(i.selesai)),lega=bebas(isi,va,vz);
     const tt=isi.find(penuh);
-    const s=tt?{on:1,t:labelTutup(tt),s:tt.ket}:saring?(lega?{t:'Kosong',s:isi.length?'ada yang tidak jadi dipakai':''}:{on:1,t:'Terpakai',s:sisa(isi)}):buka?status(isi,m):bebas(isi,A,Z)?{t:'Kosong seharian',s:isi.length?'ada yang tidak jadi dipakai':''}:{on:1,t:isi.filter(i=>!kosong(i)&&!timpa(i,isi)).length+' pemakaian',s:''};
+    const s=tt?{on:1,t:labelTutup(tt),s:tt.ket}:saring?(lega?{t:'Kosong',s:isi.length?'ada yang tidak jadi dipakai':''}:{on:1,t:'Terpakai',s:sisa(isi)}):buka?status(isi,m):bebas(isi,A,Z)?{t:'Kosong seharian',s:isi.length?'ada yang tidak jadi dipakai':tgl>=iso(now)?sks(Z-A):''}:{on:1,t:isi.filter(i=>!kosong(i)&&!timpa(i,isi)).length+' pemakaian',s:''};
     /* jadwal yang jamnya bertumpuk ditaruh di baris terpisah; yang mandiri paling atas */
     const urut=[...isi].sort((a,b)=>(b.jenis==='tutup')-(a.jenis==='tutup')||b.mandiri-a.mandiri),tumpuk=(a,b)=>a!==b&&a.mulai<b.selesai&&b.mulai<a.selesai,lajur=[];
     for(const i of urut){let l=0;while(lajur[l]?.some(o=>tumpuk(o,i)))l++;(lajur[l]??=[]).push(i)}
     const N=Math.max(1,lajur.length),letak=i=>{if(!isi.some(o=>tumpuk(o,i)))return'top:0;height:100%';const l=lajur.findIndex(x=>x.includes(i));return`top:${l*100/N}%;height:${100/N}%`};
     const lewat=i=>tgl<iso(now)||hariIni&&min(i.selesai)<=m;
     const warna=i=>i.jenis==='tutup'?(i.kelas==='Ditutup'?' t':' a')+(lewat(i)?'':' jalan'):(i.mandiri?' m'+(timpa(i,isi)||lewat(i)||peminjam(i).length?'':' jalan'):dari(i)?' p':'')+(timpa(i,isi)?' r':''),ketPinjam=i=>timpa(i,isi)?' (tertimpa '+(timpa(i,isi).kelas==='Ditutup'?'penutupan':'acara')+')':dari(i)?' (pinjam dari '+esc(dari(i))+')':'';
-    return `<section class="room"><div><b>${esc(r)}${CATATAN[r]?`<span class="cr" style="display:block;font-family:'Nunito Sans',sans-serif">${esc(CATATAN[r])}</span>`:''}</b><div class="st${s.on?' on':''}">${s.t}<small>${esc(s.s)}</small></div>${isi.length?'<div class="use">'+isi.map(i=>`<div><i class="dot${warna(i).replace(' jalan','')}"></i><strong>${i.mulai}–${i.selesai}</strong> ${esc(i.kelas)}${i.mandiri&&!timpa(i,isi)?' ('+tanda(i)+')':ketPinjam(i)}</div>`).join('')+'</div>':''}${saring&&lega?`<button class="pk" data-p="${esc(r)}">Pakai ruang ini</button>`:''}</div><div class="track" data-r="${esc(r)}" style="--n:${N}">`+
+    /* celah kosong; lebar layar menentukan seberapa banyak tulisan yang muat di garis waktu */
+    const G=penuh(isi[0]||{})||isi.some(penuh)?[]:celah(isi,Math.max(va,mulaiPesan(tgl)),vz),skalaPx=Math.max(200,$('board').clientWidth-226)/(vz-va);
+    const isiCelah=(x,y)=>{const w=(y-x)*skalaPx,n=Math.floor((y-x)/50);return w>=165?`<b>Kosong ${jam(x)}–${jam(y)}</b>${sks(y-x)}`:w>=84?`<b>${jam(x)}–${jam(y)}</b>${n?n+' SKS':'kosong'}`:w>=46&&n?`<b>${n} SKS</b>`:''};
+    const barisList=[...isi.map(i=>[min(i.mulai),i]),...(isi.length?G.map(g=>[g[0],null,g]):[])].sort((a,b)=>a[0]-b[0]);
+    return `<section class="room"><div><b>${esc(r)}${CATATAN[r]?`<span class="cr" style="display:block;font-family:'Nunito Sans',sans-serif">${esc(CATATAN[r])}</span>`:''}</b><div class="st${s.on?' on':''}">${s.t}<small>${esc(s.s)}</small></div>${isi.length?'<div class="use">'+isi.map(i=>`<div><i class="dot${warna(i).replace(' jalan','')}"></i><strong>${i.mulai}–${i.selesai}</strong> ${esc(i.kelas)}${i.mandiri&&!timpa(i,isi)?' ('+tanda(i)+')':ketPinjam(i)}</div>`).join('')+'</div>':''}${saring&&lega?`<button class="pk" data-p="${esc(r)}">Pakai ruang ini</button>`:''}</div><div class="track" data-r="${esc(r)}" style="--n:${N}">`+G.map(([x,y])=>`<span class="cl" style="left:${pct(x)}%;width:${pct(y)-pct(x)}%">${isiCelah(x,y)}</span>`).join('')+
     urut.map(i=>`<button class="it${warna(i)}" data-i="${D.isi.indexOf(i)}" style="${letak(i)};left:${pct(min(i.mulai))}%;width:${pct(min(i.selesai))-pct(min(i.mulai))}%" title="${esc(i.kelas+', '+i.mulai+'–'+i.selesai+', '+i.ket)}"><b>${i.mulai}–${i.selesai}</b><b>${esc(i.kelas)}${i.mandiri?' '+tanda(i):dari(i)?' pinjam':''}</b><span>${esc(i.ket)}</span></button>`).join('')+
     (buka&&m>=va&&m<vz?`<div class="now" style="left:${pct(m)}%"></div>`:'')+'</div><div class="scale" aria-hidden="true"><span>'+jam(va)+'</span><span>'+jam(Math.round((va+vz)/2))+'</span><span>'+jam(vz)+'</span></div><div class="list">'+
-    isi.map(i=>`<button class="${i.mandiri||i.jenis==='tutup'?warna(i).trim():''}" data-i="${D.isi.indexOf(i)}"><i class="dot${warna(i).replace(' jalan','')}"></i><b>${i.mulai}–${i.selesai}</b><span>${esc(i.kelas)}${ketPinjam(i)}, ${i.mandiri&&!timpa(i,isi)?ketKosong(i):esc(i.ket)}</span></button>`).join('')+'</div></section>'};
+    barisList.map(([,i,g])=>g?`<button class="kcl" data-g="${esc(r)}|${g[0]}"><b>${jam(g[0])}–${jam(g[1])}</b><span>Kosong, ${sks(g[1]-g[0])}</span></button>`:`<button class="${i.mandiri||i.jenis==='tutup'?warna(i).trim():''}" data-i="${D.isi.indexOf(i)}"><i class="dot${warna(i).replace(' jalan','')}"></i><b>${i.mulai}–${i.selesai}</b><span>${esc(i.kelas)}${ketPinjam(i)}, ${i.mandiri&&!timpa(i,isi)?ketKosong(i)+(lewat(i)||peminjam(i).length?'':', '+sks(min(i.selesai)-Math.max(min(i.mulai),mulaiPesan(tgl)))):esc(i.ket)}</span></button>`).join('')+'</div></section>'};
   let h;
   if(saring){const y=R.filter(x=>bebas(x.isi,va,vz)),t=R.filter(x=>!bebas(x.isi,va,vz)),w=jam(va)+'–'+jam(vz);
     h=`<h3 class="grp">Kosong jam ${w} (${y.length})</h3>`+(y.length?skala+y.map(baris).join(''):'<p class="msg">Tidak ada ruang yang kosong penuh di jam itu. Lihat sisa jam kosong di bawah, atau coba hari lain.</p>')+(t.length?`<h3 class="grp">Terpakai di jam itu (${t.length})</h3>`+skala+t.map(baris).join(''):'')}
@@ -505,7 +518,7 @@ const gambarMinggu=()=>{
   if(D&&!$('ps').options.length){const o=l=>l.map(k=>`<option>${esc(k)}</option>`).join('');$('ps').innerHTML=`<optgroup label="Ruang">${o(D.ruang)}</optgroup><optgroup label="Kelas dan lainnya">${o(D.kelas.filter(k=>k!==PENGELOLA))}</optgroup>`;if(aku&&D.kelas.includes(aku.kelas)&&aku.kelas!==PENGELOLA)$('ps').value=aku.kelas}
   let h='<p class="msg">Memuat jadwal…</p>';
   if(W){const ruang=W[0].ruang.includes($('ps').value);h=(CATATAN[$('ps').value]?`<p class="cr" style="margin:0 0 12px;font-size:15px">${esc($('ps').value+': '+CATATAN[$('ps').value])}</p>`:'')+'<div class="wk">'+W.map(x=>{const k=kartuMinggu(x),lib=x.isi.find(i=>i.jenis==='tutup'&&i.asal.ruang==='Semua');
-    return `<section class="${x.tanggal===iso(new Date())?'kini':''}"><h3>${esc(namaHari(x.tanggal))}<small>${pendek(x.tanggal)}</small></h3>${lib&&!ruang?`<p><b>${esc(labelTutup(lib)+jamTutup(lib)+': '+lib.ket)}</b></p>`:''}${k.map(i=>`<button class="kt2${i.jenis==='tutup'?(i.kelas==='Ditutup'?' t':' a')+(x.tanggal<iso(new Date())?'':' jalan'):i.mandiri?' m'+(bisaMinggu(x,i)?' jalan':''):pinjamDi(x,i)?' p':''}${timpa(i,x.isi)?' r':''}" data-w="${x.tanggal}|${esc(i.ruang)}|${i.mulai}|${esc(i.kelas)}|${i.jenis}"><b>${penuh(i)?'Seharian':i.mulai+'–'+i.selesai}</b>${i.jenis==='tutup'?esc(ruang?labelTutup(i):i.ruang)+'<br>':esc(ruang?i.kelas:i.ruang)+(timpa(i,x.isi)?' (tertimpa)':i.mandiri?' ('+tanda(i)+')':pinjamDi(x,i)?' (pinjam)':'')+'<br>'}${esc(i.ket)}</button>`).join('')||'<p>Tidak ada jadwal</p>'}</section>`}).join('')+'</div>'}
+    return `<section class="${x.tanggal===iso(new Date())?'kini':''}"><h3>${esc(namaHari(x.tanggal))}<small>${pendek(x.tanggal)}</small></h3>${lib&&!ruang?`<p><b>${esc(labelTutup(lib)+jamTutup(lib)+': '+lib.ket)}</b></p>`:''}${k.map(i=>[min(i.mulai),`<button class="kt2${i.jenis==='tutup'?(i.kelas==='Ditutup'?' t':' a')+(x.tanggal<iso(new Date())?'':' jalan'):i.mandiri?' m'+(bisaMinggu(x,i)?' jalan':''):pinjamDi(x,i)?' p':''}${timpa(i,x.isi)?' r':''}" data-w="${x.tanggal}|${esc(i.ruang)}|${i.mulai}|${esc(i.kelas)}|${i.jenis}"><b>${penuh(i)?'Seharian':i.mulai+'–'+i.selesai}</b>${i.jenis==='tutup'?esc(ruang?labelTutup(i):i.ruang)+'<br>':esc(ruang?i.kelas:i.ruang)+(timpa(i,x.isi)?' (tertimpa)':i.mandiri?' ('+tanda(i)+')':pinjamDi(x,i)?' (pinjam)':'')+'<br>'}${esc(i.ket)}</button>`]).concat(ruang&&!k.some(penuh)?celah(k,mulaiPesan(x.tanggal),Z).map(([a,b])=>[a,`<button class="kt2 kcl" data-wg="${x.tanggal}|${esc($('ps').value)}|${a}"><b>${jam(a)}–${jam(b)}</b>Kosong, ${sks(b-a)}</button>`]):[]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')||'<p>Tidak ada jadwal</p>'}</section>`}).join('')+'</div>'}
   if(h!==lastHtml){$('board').innerHTML=h;lastHtml=h}};
 const tampil=m=>{minggu=m;sem=false;$('vh').setAttribute('aria-pressed',!m);$('vm').setAttribute('aria-pressed',m);if(m){JAM.fa.atur(0,0);W=null}gambar();if(m)return muatMinggu()};
 const bukaDari=async s=>{const[t,r,m,k,j]=s.split('|');tampil(false);if(t!==tgl)await pindah(t);const i=D&&D.isi.find(x=>x.ruang===r&&x.mulai===m&&x.kelas===k&&x.jenis===j);if(i)dDetail(i)};
@@ -554,6 +567,8 @@ const periksa=(ambilIsian,pilih)=>{
     else{e.className='cek no';e.innerHTML=(satu?`<b>${esc(r)} terpakai: ${esc(x.bentrok[0].kelas)}, ${x.bentrok[0].mulai}–${x.bentrok[0].selesai}.</b>`:`<b>${esc(r)} bentrok di ${x.total} dari ${z.r.jumlah} pertemuan.</b> ${x.bentrok.slice(0,2).map(b=>esc(b.kelas+', '+pendek(b.tanggal))).join('; ')}${x.total>2?', dan lainnya':''}.`)+(lain.length?`<br>Ruang lain yang kosong:<div class="act">${lain.map(q=>`<button type="button" data-rg="${esc(q.ruang)}">${esc(q.ruang)}</button>`).join('')}</div>`:'<br>Tidak ada ruang lain yang kosong di jam itu.');
       e.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{$(pilih).value=b.dataset.rg;$(pilih).onchange()})}},250)};
 
+const pesanDari=async s=>{const[t,r,m]=s.split('|');tampil(false);if(t!==tgl)await pindah(t);if(D)dPakai(r,+m)};
+
 /* ---------- salin untuk WhatsApp ---------- */
 const bintang=t=>'*'+String(t).replace(/\*/g,'')+'*';
 const barisWA=i=>i.jenis==='tutup'?barisTutup(i):timpa(i,D.isi)?`• ${i.mulai}–${i.selesai} ${i.kelas} (${i.ket}, tertimpa: kelas online atau pindah ruang)`:`• ${i.mulai}–${i.selesai} ${i.kelas} (${i.mandiri?ketTeks(i):i.ket}${!i.mandiri&&dari(i)?', pinjam dari '+dari(i):''})`;
@@ -571,7 +586,7 @@ const teksWA=()=>{
   const R=D.ruang.map(r=>({r,isi:D.isi.filter(i=>i.ruang===r&&min(i.mulai)<vz&&va<min(i.selesai)).sort((a,b)=>a.mulai<b.mulai?-1:1)}));
   const sepi=R.filter(x=>bebas(x.isi,va,vz)).map(x=>x.r);
   o.push('',bintang(saring?'Kosong':'Kosong seharian')+': '+(sepi.join(', ')||'tidak ada'));
-  for(const x of R.filter(x=>x.isi.length)){const t=x.isi.find(penuh);o.push('',bintang(x.r),...(t?[barisTutup(t)]:x.isi.map(barisWA)))}
+  for(const x of R.filter(x=>x.isi.length)){const t=x.isi.find(penuh);const G=t?[]:celah(x.isi,Math.max(va,mulaiPesan(tgl)),vz).filter(([a,b])=>b-a>=50);o.push('',bintang(x.r),...(t?[barisTutup(t)]:x.isi.map(barisWA)),...(G.length?['Kosong: '+G.map(([a,b])=>jam(a)+'–'+jam(b)+' ('+Math.floor((b-a)/50)+' SKS)').join(', ')]:[]))}
   return[...o,'',...cat(D.ruang),cap].join('\n')};
 const salin=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=$('sx');if(!a)return false;a.focus();a.select();try{return document.execCommand('copy')}catch(e){return false}}};
 const dSalin=async()=>{
@@ -865,6 +880,8 @@ $('frm').addEventListener('click',e=>{if(e.target.closest('[data-x]'))tutup()});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-i]');if(b&&D)return dDetail(D.isi[+b.dataset.i]);
   const sm=e.target.closest('[data-sm]');if(sm)return dPakai(sm.dataset.sm,menit('fa'),menit('fb'),{hari:$('shr').value,dari:$('s1').value,sampai:$('s2').value});
+  const g=e.target.closest('[data-g]');if(g){const[r,m]=g.dataset.g.split('|');return dPakai(r,+m)}
+  const wg=e.target.closest('[data-wg]');if(wg)return pesanDari(wg.dataset.wg);
   const w=e.target.closest('[data-w]');if(w)return bukaDari(w.dataset.w);
   const c=e.target.closest('[data-p]');if(c)return dPakai(c.dataset.p,va,vz);
   const t=e.target.closest('.track');if(t){const q=t.getBoundingClientRect();if(vakum(t.dataset.r))return dPakai(t.dataset.r,va,vz);dPakai(t.dataset.r,Math.floor((va+(e.clientX-q.left)/q.width*(vz-va))/10)*10)}});
