@@ -166,6 +166,7 @@ form{display:grid;gap:14px}form p{margin:0}
 select,input{width:100%}
 #toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:700}
 #toast button{margin-inline-start:14px;min-height:36px;padding:4px 12px;background:var(--yel);border-color:var(--yel);color:#2a1114}
+.tersalin,.tersalin:hover{background:#0b6b3a;border-color:#0b6b3a;color:#fff}
 [hidden]{display:none!important}
 @media(max-width:1180px){header>.in{grid-template:"logo ttl btn" auto/auto minmax(0,1fr) auto}.ttl{align-self:center}#login{align-self:center}}
 @media(max-width:1180px){header{--wl:112px;--s:.78;min-height:0;display:block}#siring{mask-image:none}#siring::after{content:"";position:absolute;inset:150px 0 0;background:linear-gradient(#5e123000,#5e1230 26px)}.tepi{left:calc(50% - 1240px*var(--s))}.pantul{left:calc(50% + 88px*var(--s));height:40px}.air{background:linear-gradient(#f0914f 0,#c4483f 18px,#8b1f38 38px,#5e1230 60px)}.o1{top:5px}.o2{top:16px}.o3{top:30px}.o4{bottom:auto;top:46px}.k1{top:-18px}.k2{top:0}.k3{top:-9px}.k4{top:-6px}.w1{width:150px;right:8%}.w2{right:62%}}
@@ -547,7 +548,7 @@ const gambarSem=()=>{
 const pilihSem=x=>{sem=x;if(x&&!$('shr').options.length){const r=rentang();$('shr').innerHTML=HARI7.map(k=>`<option${k===namaHari(tgl)?' selected':''}>${k}</option>`).join('');$('s1').value=r[0];$('s2').value=r[1]}
   if(x&&$('fj').querySelector('.jpan')===null&&!menit('fa')){const b=$('fj').querySelector('[data-js=a]');if(b)b.click()}
   gambar()};
-const teksSem=cap=>{const p=Sm.i;if(!p||Sm.galat)return'';return[bintang('Ruang kosong tiap '+p.hari+' '+p.mulai+'–'+p.selesai),pendek(Sm.awal)+' sampai '+pendek(Sm.akhir)+' ('+Sm.jumlah+' pertemuan)','',bintang('Kosong semua')+': '+(Sm.ruang.filter(r=>!r.total).map(r=>r.ruang).join(', ')||'tidak ada'),...Sm.ruang.filter(r=>r.total).map(r=>'• '+r.ruang+': bentrok '+r.total+' pertemuan'),'',cap].join('\n')};
+const teksSem=cap=>{const p=Sm.i;if(!p||Sm.galat)return'';return[bintang('Ruang kosong tiap '+p.hari+' '+p.mulai+'–'+p.selesai),pendek(Sm.awal)+' sampai '+pendek(Sm.akhir)+' ('+Sm.jumlah+' pertemuan)','',bintang('Kosong semua: '+(Sm.ruang.filter(r=>!r.total).map(r=>r.ruang).join(', ')||'tidak ada')),...Sm.ruang.filter(r=>r.total).map(r=>'• '+r.ruang+': bentrok '+r.total+' pertemuan'),'',cap].join('\n')};
 
 /* ---------- cek bentrok langsung di formulir ----------
    ambilIsian() mengembalikan isian saat ini (atau null); pilih = id pilihan ruang */
@@ -577,11 +578,11 @@ const MAAF='Mohon maaf mengganggu waktunya.';
 /* ke grup, dan ke satu orang (k = kelas atau akun, nama = nama kontaknya bila ada) */
 const keGrup=x=>salam()+', rekan-rekan. '+MAAF+'\n'+x+'\n\n';
 const keOrang=(k,nama)=>salam()+', '+(k==='JURUSAN'?'Bapak/Ibu':'Kak'+(nama?' '+nama:''))+'. '+MAAF+'\n\n';
-const kosongWA=l=>l.length?['Kosong: '+l.map(([a,b])=>jam(a)+'–'+jam(b)+' ('+sksPendek(b-a)+')').join(', ')]:[];
+const kosongWA=l=>l.length?[bintang('Kosong: '+l.map(([a,b])=>jam(a)+'–'+jam(b)+' ('+sksPendek(b-a)+')').join(', '))]:[];
 const bintang=t=>'*'+String(t).replace(/\*/g,'')+'*';
 const barisWA=i=>i.jenis==='tutup'?barisTutup(i):timpa(i,D.isi)?`• ${i.mulai}–${i.selesai} ${i.kelas} (${i.ket}, tertimpa: kelas online atau pindah ruang)`:`• ${i.mulai}–${i.selesai} ${i.kelas} (${i.mandiri?ketTeks(i):i.ket}${!i.mandiri&&dari(i)?', pinjam dari '+dari(i):''})`;
 const barisTutup=i=>`• ${penuh(i)?'':i.mulai+'–'+i.selesai+' '}${labelTutup(i)}: ${i.ket}`;
-const ketTeks=i=>{const p=[...new Set(peminjam(i).map(o=>o.kelas))];return tanda(i)+(p.length?', dipinjam '+p.join(', '):', ruang kosong'+(min(i.selesai)-Math.max(min(i.mulai),mulaiPesan(tgl))>=10?', '+sksPendek(min(i.selesai)-Math.max(min(i.mulai),mulaiPesan(tgl))):''))};
+const ketTeks=i=>{const p=[...new Set(peminjam(i).map(o=>o.kelas))];return tanda(i)+(p.length?', dipinjam '+p.join(', '):', '+bintang('ruang kosong'+(min(i.selesai)-Math.max(min(i.mulai),mulaiPesan(tgl))>=10?', '+sksPendek(min(i.selesai)-Math.max(min(i.mulai),mulaiPesan(tgl))):'')))};
 const teksWA=()=>{
   const cat=l=>l.filter(r=>CATATAN[r]).map(r=>'Catatan '+r+': '+CATATAN[r].toLowerCase());
   const n=new Date(),cap=`_Diperbarui ${pendek(iso(n))}, ${jam(n.getHours()*60+n.getMinutes())}_`;
@@ -593,17 +594,19 @@ const teksWA=()=>{
   if(libur)return[...o,'','Semua ruang '+(libur.kelas==='Ditutup'?'ditutup':'dipakai '+libur.kelas)+': '+libur.ket,'',cap].join('\n');
   const R=D.ruang.map(r=>({r,isi:D.isi.filter(i=>i.ruang===r&&min(i.mulai)<vz&&va<min(i.selesai)).sort((a,b)=>a.mulai<b.mulai?-1:1)}));
   const sepi=R.filter(x=>bebas(x.isi,va,vz)).map(x=>x.r);
-  o.push('',bintang(saring?'Kosong':'Kosong seharian')+': '+(sepi.join(', ')||'tidak ada'));
+  o.push('',bintang((saring?'Kosong':'Kosong seharian')+': '+(sepi.join(', ')||'tidak ada')));
   for(const x of R.filter(x=>x.isi.length)){const t=x.isi.find(penuh);const G=t?[]:celah(x.isi,Math.max(va,mulaiPesan(tgl)),vz);o.push('',bintang(x.r),...(t?[barisTutup(t)]:x.isi.map(barisWA)),...kosongWA(G))}
   return[...o,'',...cat(D.ruang),cap].join('\n')};
 const salin=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=$('sx');if(!a)return false;a.focus();a.select();try{return document.execCommand('copy')}catch(e){return false}}};
+/* tombol salin: tampilkan "Sudah tersalin" sebentar, lalu kembali seperti semula */
+const tandaSalin=(b,ok)=>{b.dataset.asli??=b.textContent;clearTimeout(b.jeda);b.textContent=ok?'✓ Sudah tersalin':'Gagal menyalin';b.classList.toggle('tersalin',ok);b.jeda=setTimeout(()=>{b.textContent=b.dataset.asli;b.classList.remove('tersalin')},2500)};
 const dSalin=async()=>{
   const isi=teksWA();if(!isi)return toast('Tunggu, jadwal masih dimuat.');
   const t=keGrup('Izin membagikan informasi ruang berikut.')+isi+'\n\nTerima kasih.';
-  buka(`<h2 id="sh">Salin untuk WA</h2><textarea id="sx" readonly aria-label="Teks jadwal"></textarea><p class="err" id="err" role="alert"></p><div class="act">${batalBtn}<button type="button" id="su">Salin lagi</button><a class="tb" id="sw" target="_blank" rel="noopener">Buka WhatsApp</a></div>`,async()=>tutup());
+  buka(`<h2 id="sh">Salin untuk WA</h2><textarea id="sx" readonly aria-label="Teks jadwal"></textarea><p class="err" id="err" role="alert"></p><div class="act">${batalBtn}<button type="button" id="su" aria-live="polite">Salin lagi</button><a class="tb" id="sw" target="_blank" rel="noopener">Buka WhatsApp</a></div>`,async()=>tutup());
   $('sx').value=t;$('sw').href='https://wa.me/?text='+encodeURIComponent(t);
-  const go=async()=>{if(await salin(t)){$('sh').textContent='Tersalin, tinggal tempel di WA';$('err').textContent=''}else $('err').textContent='Tidak bisa menyalin otomatis. Tekan lama teks di atas lalu pilih Salin.'};
-  $('su').onclick=go;await go()};
+  const go=async b=>{const ok=await salin(t);if(!$('sh'))return;$('sh').textContent=ok?'Tersalin, tinggal tempel di WA':'Salin untuk WA';$('err').textContent=ok?'':'Tidak bisa menyalin otomatis. Tekan lama teks di atas lalu pilih Salin.';if(b)tandaSalin(b,ok)};
+  $('su').onclick=()=>go($('su'));await go()};
 
 /* ---------- dialog ---------- */
 let kirim=null;
@@ -639,7 +642,7 @@ const dMasuk=lanjut=>{
 const dDaftar=(j,lanjut)=>buka(`<h2>Daftar ${j}</h2>`+(j==='UKM'?'<label>Nama UKM<input id="ln" maxlength="40" autocomplete="off" placeholder="Contoh: Pramuka"></label>':'<p>Kelompok PPG baru mendapat nomor urut berikutnya secara otomatis, misalnya PPG 2. Kalau kelompok Anda sudah punya nomor, masuk saja dengan PIN-nya.</p>')+`<div class="two"><label>Penanggung jawab<input id="lj" maxlength="40" autocomplete="off"></label><label>Nomor WA<input id="lw" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="081234567890"></label></div><p style="font-size:14px">Pendaftaran diperiksa pengelola dulu. Setelah disetujui, nama dan nomor ini terlihat oleh ketua kelas lain.</p><p class="err" id="err" role="alert"></p><div class="act">${batalBtn}<button class="main">Daftar</button></div>`,
   async()=>{const r=await panggil('daftar',j,j==='UKM'?$('ln').value:'',$('lj').value,$('lw').value);ingat(r.kelas,r.pin,true);gambar();
     buka(`<h2>${esc(r.kelas)} menunggu persetujuan</h2><p>PIN Anda:</p><p class="pin">${esc(r.pin)}</p><p>Catat atau tangkap layar sekarang, PIN ini tidak ditampilkan lagi. Anda bisa booking setelah pengelola menyetujui.</p><p class="err" id="err" role="alert"></p><div class="act"><button type="button" id="cp">Salin PIN</button><button class="main">Sudah saya catat</button></div>`,async()=>tutup());
-    $('cp').onclick=()=>navigator.clipboard.writeText(r.pin).then(()=>{$('cp').textContent='Tersalin'},()=>{$('err').textContent='Tidak bisa menyalin otomatis. Catat PIN-nya.'})});
+    $('cp').onclick=()=>navigator.clipboard.writeText(r.pin).then(()=>tandaSalin($('cp'),true),()=>{$('err').textContent='Tidak bisa menyalin otomatis. Catat PIN-nya.'})});
 
 /* khusus pengelola: setujui atau tolak UKM dan PPG baru */
 const dPendaftar=async()=>{
@@ -804,7 +807,7 @@ const gambarUmum=()=>{const k=JSON.stringify(umum);if(gambarUmum.k===k)return;ga
   $('umt').style.setProperty('--d',Math.max(16,t.length*.17)+'s')};
 const dUmum=()=>{const boleh=aku&&ACARA.includes(aku.kelas);
   buka(`<h2>Pengumuman</h2>${umum.length?`<ul class="log">${umum.map((u,n)=>`<li>${esc(teksUmum(u))}<small>${u.acara?'Acara':'Tampil sampai '+pendek(u.sampai)}</small><div class="act" style="margin-top:8px"><button type="button" data-us="${n}">Salin</button>${!u.acara&&boleh&&(aku.kelas===PENGELOLA||u.oleh===aku.kelas)?`<button type="button" data-uh="${n}">Hapus</button>`:''}${u.acara&&boleh&&(aku.kelas===PENGELOLA||u.oleh===aku.kelas)?`<button type="button" data-ub="${n}">Batalkan acara</button>`:''}</div></li>`).join('')}</ul>`:'<p>Belum ada pengumuman.</p>'}<textarea id="sx" hidden aria-hidden="true"></textarea><p class="err" id="err" role="alert"></p><div class="act">${batalBtn}${boleh?'<button class="main">Buat pengumuman</button>':''}</div>`,async()=>boleh?dBuatUmum():tutup());
-  $('frm').querySelectorAll('[data-us]').forEach(b=>b.onclick=async()=>{const t=keGrup('Izin menyampaikan pengumuman berikut.')+bintang('Pengumuman')+'\n'+teksUmum(umum[+b.dataset.us])+'\n\nTerima kasih.';$('sx').hidden=false;$('sx').value=t;const ok=await salin(t);$('sx').hidden=true;b.textContent=ok?'Tersalin':'Gagal menyalin'});
+  $('frm').querySelectorAll('[data-us]').forEach(b=>b.onclick=async()=>{const t=keGrup('Izin menyampaikan pengumuman berikut.')+bintang('Pengumuman')+'\n'+teksUmum(umum[+b.dataset.us])+'\n\nTerima kasih.';$('sx').hidden=false;$('sx').value=t;const ok=await salin(t);$('sx').hidden=true;tandaSalin(b,ok)});
   $('frm').querySelectorAll('[data-ub]').forEach(b=>b.onclick=()=>bukaLagi(umum[+b.dataset.ub]));
   $('frm').querySelectorAll('[data-uh]').forEach(b=>b.onclick=()=>jalankan(b,()=>simpan('hapusPengumuman',{kode:umum[+b.dataset.uh].kode},'Pengumuman dihapus')))};
 const dBuatUmum=()=>{const n=new Date(),a=iso(n);n.setDate(n.getDate()+3);
@@ -845,7 +848,7 @@ const dTutup=async()=>{
   const kabari=async(p,r,ruang)=>{
     const siapa=p.oleh===PENGELOLA?'ditutup karena '+p.ket:'dipakai '+p.oleh+' untuk '+p.ket,G=kelompok(r),semua=keGrup('Izin menyampaikan informasi pemakaian ruang berikut.')+bintang('Pemakaian ruang')+'\n'+daftarRuang(ruang)+' '+siapa+', '+masaT(p)+'.\n\nKelas yang terdampak:\n'+G.map(([k,l])=>'• '+k+': '+l.slice(0,4).map(baris).join('; ')+(l.length>4?'; dan '+(l.length-4)+' lagi':'')).join('\n')+'\n\nMohon kuliahnya dilaksanakan online atau pindah ruang. Terima kasih atas pengertiannya.';
     const isi=()=>{buka(`<h2>Tersimpan. Kabari kelasnya</h2><p>${G.length} kelas atau kelompok terdampak.</p><ul class="log" style="max-height:40vh">${G.map(([k,l])=>{const o=K&&K[k]||{},w=o.waKetua||o.waWakil;return`<li><b>${esc(k)}</b><small>${l.length} jadwal</small>${w?`<div class="kt" style="padding:6px 0 0;background:none"><a href="https://wa.me/${encodeURIComponent(w)}?text=${encodeURIComponent(keOrang(k,o.waKetua?o.ketua:o.wakil)+'Izin menginformasikan untuk '+k+': '+daftarRuang(ruang)+' '+siapa+', '+masaT(p)+'.\n\nJadwal yang terdampak: '+l.slice(0,4).map(baris).join('; ')+(l.length>4?'; dan '+(l.length-4)+' lagi':'')+'.\n\nMohon kuliahnya dilaksanakan online atau pindah ruang. Terima kasih atas pengertiannya.')}" target="_blank" rel="noopener">Kabari lewat WA<span>${esc(nomor(w))}</span></a></div>`:'<small>Belum mengisi nomor WA.</small>'}</li>`}).join('')}</ul><textarea id="sx" hidden aria-hidden="true"></textarea><p class="err" id="err" role="alert"></p><div class="act"><button type="button" id="ksg">Salin untuk grup WA</button><button class="main">Selesai</button></div>`,async()=>tutup());
-      $('ksg').onclick=async()=>{$('sx').hidden=false;$('sx').value=semua;const ok=await salin(semua);$('sx').hidden=true;$('ksg').textContent=ok?'Tersalin':'Gagal menyalin'}};
+      $('ksg').onclick=async()=>{$('sx').hidden=false;$('sx').value=semua;const ok=await salin(semua);$('sx').hidden=true;tandaSalin($('ksg'),ok)}};
     isi();if(!K){await muatKontak();if($('ksg')&&$('dlg').open)isi()}};
   form()};
 
