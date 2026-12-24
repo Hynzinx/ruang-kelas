@@ -107,13 +107,14 @@ h2{font-size:25px;margin-block:4px 10px}
 .hours{height:22px;font-size:13px;color:var(--dim)}.hours span{position:absolute}
 .it{position:absolute;min-height:0;padding:5px 8px;border:0;border-radius:8px;text-align:start;overflow:hidden;background:var(--red);color:#fff;font-size:15px;line-height:1.3;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--bg)}
 .it span{display:block;font-weight:400;font-size:13px;overflow:hidden;text-overflow:ellipsis}
-.it.m,.wk .m,.list .m{background:repeating-linear-gradient(135deg,var(--yel) 0 9px,#fff0b0 9px 18px);color:#2a1114}
-/* garis berjalan: ruang mandiri yang masih bisa dipakai. 25.456px = satu ulangan garis miring */
-.jalan{isolation:isolate;overflow:hidden}.wk .jalan,.list .jalan{position:relative}
-.it.jalan,.wk .jalan,.list .jalan{background:var(--yel)}
-.jalan::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -25.456px;background:repeating-linear-gradient(135deg,var(--yel) 0 9px,#fff0b0 9px 18px);animation:garis 1.5s linear infinite;will-change:transform}
+.m{--c1:var(--yel);--c2:#fff0b0}.a{--c1:#573290;--c2:#7a53b8}.t{--c1:#544a4e;--c2:#74696d}
+.it.m,.wk .kt2.m,.list .m,.it.a,.wk .kt2.a,.list .a,.it.t,.wk .kt2.t,.list .t{background:repeating-linear-gradient(135deg,var(--c1) 0 9px,var(--c2) 9px 18px);color:#fff}.it.m,.wk .kt2.m,.list .m{color:#2a1114}
+/* garis berjalan: ruang mandiri yang masih bisa dipakai, serta acara dan penutupan yang belum selesai. 25.456px = satu ulangan garis miring */
+.jalan{isolation:isolate;overflow:hidden}.wk .kt2.jalan,.list .jalan{position:relative}
+.it.jalan,.wk .kt2.jalan,.list .jalan{background:var(--c1)}
+.jalan::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -25.456px;background:repeating-linear-gradient(135deg,var(--c1) 0 9px,var(--c2) 9px 18px);animation:garis 1.5s linear infinite;will-change:transform}
 @keyframes garis{to{transform:translateX(25.456px)}}
-.it.p{background:var(--blue)}.it.t{background:repeating-linear-gradient(135deg,#5b5054 0 10px,#6d6165 10px 20px)}.it.r{opacity:.55}
+.it.p{background:var(--blue)}.it.r{opacity:.55}
 .dot{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--red);margin-inline-end:6px;flex:none}.dot.p{background:var(--blue)}.dot.m{background:var(--yel)}.dot.t{background:#6d6165}
 .libur{background:#4a4145;color:#fff;border-radius:12px;padding:14px 18px;margin-block:0 14px;font-weight:700;font-size:18px}
 .dh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}.dh h2{margin:0}
@@ -121,7 +122,7 @@ h2{font-size:25px;margin-block:4px 10px}
 .pilihan{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:14px}.pilihan select{width:auto;min-width:150px}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding-bottom:22px}.wk section{background:var(--soft);border-radius:12px;padding:10px}.wk section.kini{box-shadow:inset 0 0 0 2px var(--red)}
 .wk h3{margin:0 0 8px;font:700 18px/1.15 "Baloo 2",sans-serif}.wk h3 small{display:block;font:400 13px/1.4 "Nunito Sans",sans-serif;color:var(--dim)}
-.wk .kt2{display:block;width:100%;text-align:start;border:0;border-radius:9px;padding:9px 10px;margin-top:7px;background:var(--red);color:#fff;font-size:14px;line-height:1.35;font-weight:400}.wk .kt2 b{display:block;font-size:15px}.wk .p{background:var(--blue)}.wk .t{background:#5b5054}.wk .r{opacity:.5}.wk p{margin:0;font-size:14px;color:var(--dim)}
+.wk .kt2{display:block;width:100%;text-align:start;border:0;border-radius:9px;padding:9px 10px;margin-top:7px;background:var(--red);color:#fff;font-size:14px;line-height:1.35;font-weight:400}.wk .kt2 b{display:block;font-size:15px}.wk .p{background:var(--blue)}.wk .r{opacity:.5}.wk p{margin:0;font-size:14px;color:var(--dim)}
 .log{max-height:56vh;overflow-y:auto;border-block:1px solid var(--line)}.log li{padding:9px 2px;font-size:15px}.log li+li{border-top:1px solid var(--line)}.log small{color:var(--dim);font-size:13px;display:block}
 textarea{font:15px/1.5 "Nunito Sans",sans-serif;width:100%;height:230px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft);color:inherit;resize:vertical}
 a.tb{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:44px;padding:8px 14px;border-radius:10px;background:#0b6b3a;color:#fff;font-weight:700;text-decoration:none}.it b{all:unset;display:block;font-weight:700}
@@ -132,7 +133,7 @@ a.tb{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto
 .key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--dim);padding-block:14px 28px;border-top:1px solid var(--line)}
 .key i{display:inline-block;width:18px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid var(--line)}
 .mine{background:var(--soft);padding-block:20px;border-block:1px solid var(--line);margin-bottom:18px}
-.it.a,.wk .a{background:repeating-linear-gradient(135deg,#5f3a98 0 10px,#6d46a8 10px 20px)}.dot.a{background:#6d46a8}
+.dot.a{background:#6d46a8}
 #umum{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;border:0;border-radius:0;background:#2a1114;color:#fff;padding:0 max(16px,calc((100vw - 1240px)/2 + 4vw));text-align:start;font-weight:600}
 #umum .lb{flex:none;background:var(--yel);color:#2a1114;border-radius:6px;padding:3px 10px;font-size:14px;font-weight:700}
 #umum .jl{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,#0000,#000 20px calc(100% - 20px),#0000)}
@@ -181,7 +182,7 @@ h1{font-size:27px}#logo{width:70px}header p{font-size:16px}#dig{font-size:13px}#
 .st{text-align:end}
 .track{height:calc(var(--n,1)*20px + 2px)}.list .dot{margin:7px 0 0}.track .it{pointer-events:none;padding:0}.track .it *{display:none}
 .list{display:grid;gap:6px}
-.list .m .dot{display:none}.list button{display:flex;gap:10px;text-align:start;font-weight:400;font-size:15px;background:var(--soft);width:100%}
+.list .m .dot,.list .a .dot,.list .t .dot{display:none}.list button{display:flex;gap:10px;text-align:start;font-weight:400;font-size:15px;background:var(--soft);width:100%}
 .list button b{font:700 17px/1.4 "Nunito Sans",sans-serif;flex:none}
 .cari h2{flex:1 1 100%;margin:0}.cari .jp{flex:1 1 100%}#fx{flex:1 1 100%;margin:0}#cm{margin:0;flex:1 1 100%}.cari #cs label{flex:1 1 40%}.room>div:first-child{flex-wrap:wrap}.room .pk{flex:1 1 100%;margin:0}
 .bar .sp{display:none}.bar label{flex:1 1 40%}.bar>button{flex:1 1 auto}
@@ -464,11 +465,11 @@ const gambar=()=>{
     for(const i of urut){let l=0;while(lajur[l]?.some(o=>tumpuk(o,i)))l++;(lajur[l]??=[]).push(i)}
     const N=Math.max(1,lajur.length),letak=i=>{if(!isi.some(o=>tumpuk(o,i)))return'top:0;height:100%';const l=lajur.findIndex(x=>x.includes(i));return`top:${l*100/N}%;height:${100/N}%`};
     const lewat=i=>tgl<iso(now)||hariIni&&min(i.selesai)<=m;
-    const warna=i=>i.jenis==='tutup'?(i.kelas==='Ditutup'?' t':' a'):(i.mandiri?' m'+(timpa(i,isi)||lewat(i)||peminjam(i).length?'':' jalan'):dari(i)?' p':'')+(timpa(i,isi)?' r':''),ketPinjam=i=>timpa(i,isi)?' (tertimpa '+(timpa(i,isi).kelas==='Ditutup'?'penutupan':'acara')+')':dari(i)?' (pinjam dari '+esc(dari(i))+')':'';
+    const warna=i=>i.jenis==='tutup'?(i.kelas==='Ditutup'?' t':' a')+(lewat(i)?'':' jalan'):(i.mandiri?' m'+(timpa(i,isi)||lewat(i)||peminjam(i).length?'':' jalan'):dari(i)?' p':'')+(timpa(i,isi)?' r':''),ketPinjam=i=>timpa(i,isi)?' (tertimpa '+(timpa(i,isi).kelas==='Ditutup'?'penutupan':'acara')+')':dari(i)?' (pinjam dari '+esc(dari(i))+')':'';
     return `<section class="room"><div><b>${esc(r)}${CATATAN[r]?`<span class="cr" style="display:block;font-family:'Nunito Sans',sans-serif">${esc(CATATAN[r])}</span>`:''}</b><div class="st${s.on?' on':''}">${s.t}<small>${esc(s.s)}</small></div>${isi.length?'<div class="use">'+isi.map(i=>`<div><i class="dot${warna(i).replace(' jalan','')}"></i><strong>${i.mulai}–${i.selesai}</strong> ${esc(i.kelas)}${i.mandiri&&!timpa(i,isi)?' ('+tanda(i)+')':ketPinjam(i)}</div>`).join('')+'</div>':''}${saring&&lega?`<button class="pk" data-p="${esc(r)}">Pakai ruang ini</button>`:''}</div><div class="track" data-r="${esc(r)}" style="--n:${N}">`+
     urut.map(i=>`<button class="it${warna(i)}" data-i="${D.isi.indexOf(i)}" style="${letak(i)};left:${pct(min(i.mulai))}%;width:${pct(min(i.selesai))-pct(min(i.mulai))}%" title="${esc(i.kelas+', '+i.mulai+'–'+i.selesai+', '+i.ket)}"><b>${i.mulai}–${i.selesai}</b><b>${esc(i.kelas)}${i.mandiri?' '+tanda(i):dari(i)?' pinjam':''}</b><span>${esc(i.ket)}</span></button>`).join('')+
     (buka&&m>=va&&m<vz?`<div class="now" style="left:${pct(m)}%"></div>`:'')+'</div><div class="scale" aria-hidden="true"><span>'+jam(va)+'</span><span>'+jam(Math.round((va+vz)/2))+'</span><span>'+jam(vz)+'</span></div><div class="list">'+
-    isi.map(i=>`<button class="${i.mandiri?warna(i).trim():''}" data-i="${D.isi.indexOf(i)}"><i class="dot${warna(i).replace(' jalan','')}"></i><b>${i.mulai}–${i.selesai}</b><span>${esc(i.kelas)}${ketPinjam(i)}, ${i.mandiri&&!timpa(i,isi)?ketKosong(i):esc(i.ket)}</span></button>`).join('')+'</div></section>'};
+    isi.map(i=>`<button class="${i.mandiri||i.jenis==='tutup'?warna(i).trim():''}" data-i="${D.isi.indexOf(i)}"><i class="dot${warna(i).replace(' jalan','')}"></i><b>${i.mulai}–${i.selesai}</b><span>${esc(i.kelas)}${ketPinjam(i)}, ${i.mandiri&&!timpa(i,isi)?ketKosong(i):esc(i.ket)}</span></button>`).join('')+'</div></section>'};
   let h;
   if(saring){const y=R.filter(x=>bebas(x.isi,va,vz)),t=R.filter(x=>!bebas(x.isi,va,vz)),w=jam(va)+'–'+jam(vz);
     h=`<h3 class="grp">Kosong jam ${w} (${y.length})</h3>`+(y.length?skala+y.map(baris).join(''):'<p class="msg">Tidak ada ruang yang kosong penuh di jam itu. Lihat sisa jam kosong di bawah, atau coba hari lain.</p>')+(t.length?`<h3 class="grp">Terpakai di jam itu (${t.length})</h3>`+skala+t.map(baris).join(''):'')}
@@ -522,7 +523,7 @@ const gambarMinggu=()=>{
   if(D&&!$('ps').options.length){const o=l=>l.map(k=>`<option>${esc(k)}</option>`).join('');$('ps').innerHTML=`<optgroup label="Ruang">${o(D.ruang)}</optgroup><optgroup label="Kelas dan lainnya">${o(D.kelas.filter(k=>k!==PENGELOLA))}</optgroup>`;if(aku&&D.kelas.includes(aku.kelas)&&aku.kelas!==PENGELOLA)$('ps').value=aku.kelas}
   let h='<p class="msg">Memuat jadwal…</p>';
   if(W){const ruang=W[0].ruang.includes($('ps').value);h=(CATATAN[$('ps').value]?`<p class="cr" style="margin:0 0 12px;font-size:15px">${esc($('ps').value+': '+CATATAN[$('ps').value])}</p>`:'')+'<div class="wk">'+W.map(x=>{const k=kartuMinggu(x),lib=x.isi.find(i=>i.jenis==='tutup'&&i.asal.ruang==='Semua');
-    return `<section class="${x.tanggal===iso(new Date())?'kini':''}"><h3>${esc(namaHari(x.tanggal))}<small>${pendek(x.tanggal)}</small></h3>${lib&&!ruang?`<p><b>${esc(labelTutup(lib)+jamTutup(lib)+': '+lib.ket)}</b></p>`:''}${k.map(i=>`<button class="kt2${i.jenis==='tutup'?(i.kelas==='Ditutup'?' t':' a'):i.mandiri?' m'+(bisaMinggu(x,i)?' jalan':''):pinjamDi(x,i)?' p':''}${timpa(i,x.isi)?' r':''}" data-w="${x.tanggal}|${esc(i.ruang)}|${i.mulai}|${esc(i.kelas)}|${i.jenis}"><b>${penuh(i)?'Seharian':i.mulai+'–'+i.selesai}</b>${i.jenis==='tutup'?esc(ruang?labelTutup(i):i.ruang)+'<br>':esc(ruang?i.kelas:i.ruang)+(timpa(i,x.isi)?' (tertimpa)':i.mandiri?' ('+tanda(i)+')':pinjamDi(x,i)?' (pinjam)':'')+'<br>'}${esc(i.ket)}</button>`).join('')||'<p>Tidak ada jadwal</p>'}</section>`}).join('')+'</div>'}
+    return `<section class="${x.tanggal===iso(new Date())?'kini':''}"><h3>${esc(namaHari(x.tanggal))}<small>${pendek(x.tanggal)}</small></h3>${lib&&!ruang?`<p><b>${esc(labelTutup(lib)+jamTutup(lib)+': '+lib.ket)}</b></p>`:''}${k.map(i=>`<button class="kt2${i.jenis==='tutup'?(i.kelas==='Ditutup'?' t':' a')+(x.tanggal<iso(new Date())?'':' jalan'):i.mandiri?' m'+(bisaMinggu(x,i)?' jalan':''):pinjamDi(x,i)?' p':''}${timpa(i,x.isi)?' r':''}" data-w="${x.tanggal}|${esc(i.ruang)}|${i.mulai}|${esc(i.kelas)}|${i.jenis}"><b>${penuh(i)?'Seharian':i.mulai+'–'+i.selesai}</b>${i.jenis==='tutup'?esc(ruang?labelTutup(i):i.ruang)+'<br>':esc(ruang?i.kelas:i.ruang)+(timpa(i,x.isi)?' (tertimpa)':i.mandiri?' ('+tanda(i)+')':pinjamDi(x,i)?' (pinjam)':'')+'<br>'}${esc(i.ket)}</button>`).join('')||'<p>Tidak ada jadwal</p>'}</section>`}).join('')+'</div>'}
   if(h!==lastHtml){$('board').innerHTML=h;lastHtml=h}};
 const tampil=m=>{minggu=m;sem=false;$('vh').setAttribute('aria-pressed',!m);$('vm').setAttribute('aria-pressed',m);if(m){JAM.fa.atur(0,0);W=null}gambar();if(m)return muatMinggu()};
 const bukaDari=async s=>{const[t,r,m,k,j]=s.split('|');tampil(false);if(t!==tgl)await pindah(t);const i=D&&D.isi.find(x=>x.ruang===r&&x.mulai===m&&x.kelas===k&&x.jenis===j);if(i)dDetail(i)};
